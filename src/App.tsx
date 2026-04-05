@@ -570,10 +570,14 @@ const AboutSection = ({ lang }: { lang: 'fr' | 'en' }) => {
               {t.projects_btn}
               <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
-            <button className="px-8 py-4 glass hover:bg-white/10 text-white rounded-xl font-semibold transition-all flex items-center gap-2 hover:-translate-y-1 active:scale-95 border border-white/10">
+            <a 
+              href="/CV_Souleymane_Toure.pdf" 
+              download="CV_Souleymane_Toure.pdf"
+              className="px-8 py-4 glass hover:bg-white/10 text-white rounded-xl font-semibold transition-all flex items-center gap-2 hover:-translate-y-1 active:scale-95 border border-white/10"
+            >
               <Download className="w-5 h-5" />
               {t.cv_btn}
-            </button>
+            </a>
           </div>
           
           <div className="mt-12 flex items-center gap-6">
