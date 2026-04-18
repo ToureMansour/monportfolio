@@ -129,7 +129,7 @@ const translations = {
       {
         title: "Mon Portfolio Professionnel",
         description: "Portfolio moderne et interactif développé avec React, TypeScript et Tailwind CSS. Présentation de mes compétences et réalisations avec des animations fluides et une expérience utilisateur optimisée.",
-        tags: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+        tags: ["React.js (Framework)", "TypeScript", "Tailwind CSS", "Vite"],
         link: "https://mansourtoure.vercel.app/",
         image: `${getBaseUrl()}/portfolio.png`
       },
@@ -139,6 +139,13 @@ const translations = {
         tags: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS"],
         link: "#",
         image: `${getBaseUrl()}/llb-gestion.png`
+      },
+      {
+        title: "DevCommande",
+        description: "Outil intelligent de gestion de commandes avec IA intégrée. Enregistrez, mettez en favoris et recherchez n'importe quelle commande dans tous les langages et frameworks grâce à l'IA avancée.",
+        tags: ["React.js (Framework)", "TypeScript", "IA", "API", "Vercel"],
+        link: "https://devsuite-tan.vercel.app/",
+        image: `${getBaseUrl()}/devcommande.png`
       },
       {
         title: "MediConseil",
@@ -225,8 +232,8 @@ const translations = {
     projects_data: [
       {
         title: "My Professional Portfolio",
-        description: "Modern and interactive portfolio developed with React, TypeScript and Tailwind CSS. Showcase of my skills and achievements with smooth animations and optimized user experience.",
-        tags: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+        description: "Modern and interactive portfolio developed with React.js (Framework), TypeScript and Tailwind CSS. Showcase of my skills and achievements with smooth animations and optimized user experience.",
+        tags: ["React.js (Framework)", "TypeScript", "Tailwind CSS", "Vite"],
         link: "https://mansourtoure.vercel.app/",
         image: `${getBaseUrl()}/portfolio.png`
       },
@@ -236,6 +243,13 @@ const translations = {
         tags: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS"],
         link: "#",
         image: `${getBaseUrl()}/llb-gestion.png`
+      },
+      {
+        title: "DevCommande",
+        description: "Intelligent command management tool with integrated AI. Save, bookmark and search any command in all languages and frameworks thanks to advanced AI.",
+        tags: ["React.js (Framework)", "TypeScript", "AI", "API", "Vercel"],
+        link: "https://devsuite-tan.vercel.app/",
+        image: `${getBaseUrl()}/devcommande.png`
       },
       {
         title: "MediConseil",
