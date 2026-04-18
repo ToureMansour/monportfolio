@@ -81,9 +81,9 @@ const translations = {
     },
     about: {
       badge: "Disponible pour de nouveaux projets",
-      title: "M. TOURE",
-      subtitle: "SOULEYMANE",
-      role: "Développeur Web & Mobile",
+      title: "MANSOUR",
+      subtitle: "TOURE",
+      role: "Développeur Backend (Laravel/API) | Web Developer",
       description: "Passionné par la création de solutions web et mobiles modernes. Maîtrise de Laravel, Node.js et React Native avec une approche centrée sur la maintenabilité et la performance.",
       projects_btn: "Voir mes projets",
       cv_btn: "Télécharger CV"
@@ -127,8 +127,8 @@ const translations = {
     },
     projects_data: [
       {
-        title: "Mon Portfolio Professionnel",
-        description: "Portfolio moderne et interactif développé avec React, TypeScript et Tailwind CSS. Présentation de mes compétences et réalisations avec des animations fluides et une expérience utilisateur optimisée.",
+        title: "Portfolio Professionnel",
+        description: "Portfolio moderne et interactif développé avec React, TypeScript et Tailwind CSS. Présentation des compétences et réalisations de Mansour avec des animations fluides et une expérience utilisateur optimisée.",
         tags: ["React.js (Framework)", "TypeScript", "Tailwind CSS", "Vite"],
         link: "https://mansourtoure.vercel.app/",
         image: `${getBaseUrl()}/portfolio.png`
@@ -185,10 +185,10 @@ const translations = {
     },
     about: {
       badge: "Available for new projects",
-      title: "M. TOURE",
-      subtitle: "SOULEYMANE",
-      role: "Web & Mobile Developer",
-      description: "Passionate about creating modern web and mobile solutions. Proficient in Laravel, Node.js, and React Native with an approach centered on maintainability and performance.",
+      title: "MANSOUR",
+      subtitle: "TOURE",
+      role: "Backend Developer (Laravel/API) | Web Developer",
+      description: "Passionate about creating modern web and mobile solutions. Mastering Laravel, Node.js and React Native with a focus on maintainability and performance.",
       projects_btn: "View my projects",
       cv_btn: "Download CV"
     },
@@ -231,8 +231,8 @@ const translations = {
     },
     projects_data: [
       {
-        title: "My Professional Portfolio",
-        description: "Modern and interactive portfolio developed with React.js (Framework), TypeScript and Tailwind CSS. Showcase of my skills and achievements with smooth animations and optimized user experience.",
+        title: "Professional Portfolio",
+        description: "Modern and interactive portfolio developed with React, TypeScript and Tailwind CSS. Showcase of Mansour's skills and achievements with smooth animations and optimized user experience.",
         tags: ["React.js (Framework)", "TypeScript", "Tailwind CSS", "Vite"],
         link: "https://mansourtoure.vercel.app/",
         image: `${getBaseUrl()}/portfolio.png`
