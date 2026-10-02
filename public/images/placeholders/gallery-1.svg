@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" width="900" height="1100" role="img">
+  <defs>
+    <linearGradient id="ggallery-1-0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2a2a"/>
+      <stop offset="1" stop-color="#111111"/>
+    </linearGradient>
+    <radialGradient id="vgallery-1-0" cx="0.7" cy="0.25" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#1a1a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#ggallery-1-0)"/>
+  <svg x="0" y="0" width="600" height="480" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" opacity=".9">
+    <g fill="none" stroke="#ffffff" stroke-width="1.25" opacity=".22">
+      <circle cx="300" cy="240" r="70"/><circle cx="300" cy="240" r="130"/>
+      <circle cx="300" cy="240" r="190"/><circle cx="300" cy="240" r="250"/>
+    </g></svg>
+  <rect width="900" height="1100" fill="url(#vgallery-1-0)"/>
+</svg>

@@ -1,39 +1,349 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-@import "tailwindcss";
+/* =========================================================================
+   HOMCO — Design system
+   Base monochrome éditoriale + UNE couleur d'accent (terracotta).
+   ========================================================================= */
+
+/* Les polices sont chargées via <link> dans index.html pour ne pas
+   bloquer le rendu, donc aucun @import ici. */
+@import 'tailwindcss';
+
+/* --- Couleurs de la charte ------------------------------------------- */
+:root {
+  --black: #1a1a1a;
+  --dark: #222222;
+  --grey: #8a8a8a;
+  --light-grey: #e9e9e9;
+  --white: #ffffff;
+  --accent: #a65d37;
+
+  /* Rythme vertical des sections */
+  --section-y: 7.5rem; /* 120px desktop */
+  --header-h: 84px;
+
+  /* Easing maison (équivalent easeOutExpo adouci) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-primary: #A65D37; /* Terracotta de votre photo */
-  --color-primary-hover: #8D4B2A;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Renommées pour ne pas écraser les couleurs natives Tailwind */
+  --color-ink: #1a1a1a; /* --black */
+  --color-charcoal: #222222; /* --dark */
+  --color-graphite: #3a3a3a;
+  --color-muted: #8a8a8a; /* --grey */
+  --color-line: #e9e9e9; /* --light-grey */
+  --color-sand: #f6f5f3;
+  --color-accent: #a65d37; /* accent unique */
+  --color-accent-dark: #8d4b2a;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* --- Base ------------------------------------------------------------- */
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Lenis pilote le scroll : on désactive le smooth natif pour éviter le conflit */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
   body {
-    @apply bg-white text-slate-900 font-sans antialiased transition-colors duration-300;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  
-  .dark body {
-    @apply bg-slate-950 text-slate-200;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+    color: var(--black);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Barre de défilement discrète */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--sand);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
   }
 }
 
-.glass {
-  @apply bg-white/70 backdrop-blur-lg border border-slate-200 shadow-sm;
+/* --- Composants utilitaires ------------------------------------------ */
+@layer components {
+  /* Conteneur centré : 1320px max */
+  .container-x {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Rythme vertical des sections */
+  .section-y {
+    padding-block: 3.75rem;
+  }
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: 5.5rem;
+    }
+  }
+  @media (min-width: 1200px) {
+    .section-y {
+      padding-block: var(--section-y);
+    }
+  }
+
+  /* Sur-titre fin au-dessus de chaque titre de section */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background-color: var(--accent);
+  }
+  .eyebrow-light {
+    color: rgb(255 255 255 / 0.6);
+  }
+  .eyebrow-light::before {
+    background-color: var(--accent);
+  }
+
+  /* Titres en capitales */
+  .title-xl {
+    font-size: clamp(2rem, 1.2rem + 4vw, 3.75rem);
+    text-transform: uppercase;
+  }
+  .title-lg {
+    font-size: clamp(1.625rem, 1.05rem + 2.9vw, 2.875rem);
+    text-transform: uppercase;
+  }
+  .title-md {
+    font-size: clamp(1.25rem, 0.95rem + 1.5vw, 1.75rem);
+    text-transform: uppercase;
+  }
+  .title-sm {
+    font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.25rem);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  /* Texte courant */
+  .lead {
+    font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+    color: var(--grey);
+    line-height: 1.85;
+  }
+
+  /* Découpe hexagonale du hero */
+  .clip-hex {
+    clip-path: polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+  }
+  .clip-hex-sm {
+    clip-path: polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+  }
+
+  /* Voile sombre par-dessus une image de bannière */
+  .scrim {
+    background: linear-gradient(
+      100deg,
+      rgb(26 26 26 / 0.92) 0%,
+      rgb(26 26 26 / 0.78) 42%,
+      rgb(26 26 26 / 0.55) 100%
+    );
+  }
+  .scrim-strong {
+    background: linear-gradient(180deg, rgb(26 26 26 / 0.6) 0%, rgb(26 26 26 / 0.9) 100%);
+  }
+
+  /* Masque de révélation d'image (balayage gauche -> droite) */
+  .mask-reveal {
+    clip-path: inset(0 100% 0 0);
+  }
+  .mask-reveal-in {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Filet de séparation */
+  .rule {
+    height: 1px;
+    background-color: var(--light-grey);
+  }
+  .rule-dark {
+    height: 1px;
+    background-color: rgb(255 255 255 / 0.12);
+  }
 }
 
-.dark .glass {
-  @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-none;
+@layer utilities {
+  /* Soulignement animé des liens (largeur 0 -> 100%) */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 0;
+    background-color: currentColor;
+    transition: width 0.35s var(--ease-out);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after,
+  .link-underline[aria-current='page']::after {
+    width: 100%;
+  }
+
+  /* Dégradé de texte discret */
+  .text-fade-grey {
+    color: var(--grey);
+  }
+
+  /* Marquee infini (bandeau de logos) */
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+  .animate-marquee-slow {
+    animation: marquee 48s linear infinite;
+  }
+  .marquee-track:hover .animate-marquee,
+  .marquee-track:hover .animate-marquee-slow {
+    animation-play-state: paused;
+  }
+
+  /* Flottement du "ERROR 404" */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Dégradé pour le texte en mouvement (shimmer) */
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--muted, #8a8a8a) 0%,
+      var(--accent) 50%,
+      var(--muted, #8a8a8a) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 2.4s linear infinite;
+  }
 }
 
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-400;
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.font-emoji {
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Emoji", sans-serif;
-  font-style: normal;
-  font-weight: normal;
-  line-height: 1;
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
 }
 
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* --- Accessibilité : mouvement réduit --------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-float,
+  .animate-shimmer {
+    animation: none !important;
+  }
+  .mask-reveal,
+  .mask-reveal-in {
+    clip-path: none !important;
+  }
+}

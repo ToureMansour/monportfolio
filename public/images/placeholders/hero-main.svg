@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" width="900" height="1000" role="img">
+  <defs>
+    <linearGradient id="ghero-main-3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33302e"/>
+      <stop offset="1" stop-color="#141312"/>
+    </linearGradient>
+    <radialGradient id="vhero-main-3" cx="0.7" cy="0.25" r="0.8">
+      <stop offset="0" stop-color="#A65D37" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#1a1a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1000" fill="url(#ghero-main-3)"/>
+  <svg x="0" y="0" width="600" height="480" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" opacity=".9"><polygon points="395.3,185.0 395.3,295.0 300.0,350.0 204.7,295.0 204.7,185.0 300.0,130.0" fill="none" stroke="#ffffff" stroke-width="1.25" opacity=".2"/><polygon points="369.3,200.0 369.3,280.0 300.0,320.0 230.7,280.0 230.7,200.0 300.0,160.0" fill="none" stroke="#ffffff" stroke-width="1.25" opacity=".2"/><polygon points="242.0,150.0 242.0,210.0 190.0,240.0 138.0,210.0 138.0,150.0 190.0,120.0" fill="none" stroke="#ffffff" stroke-width="1.25" opacity=".2"/><polygon points="462.0,270.0 462.0,330.0 410.0,360.0 358.0,330.0 358.0,270.0 410.0,240.0" fill="none" stroke="#ffffff" stroke-width="1.25" opacity=".2"/></svg>
+  <rect width="900" height="1000" fill="url(#vhero-main-3)"/>
+</svg>

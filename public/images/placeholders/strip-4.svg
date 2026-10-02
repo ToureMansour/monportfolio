@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" width="420" height="520" role="img">
+  <defs>
+    <linearGradient id="gstrip-4-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#161616"/>
+    </linearGradient>
+    <radialGradient id="vstrip-4-1" cx="0.7" cy="0.25" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#1a1a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="520" fill="url(#gstrip-4-1)"/>
+  <svg x="0" y="0" width="600" height="480" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" opacity=".9">
+    <g stroke="#ffffff" stroke-width="1" opacity=".18">
+      <line x1="0" y1="0" x2="0" y2="480"/><line x1="50" y1="0" x2="50" y2="480"/><line x1="100" y1="0" x2="100" y2="480"/><line x1="150" y1="0" x2="150" y2="480"/><line x1="200" y1="0" x2="200" y2="480"/><line x1="250" y1="0" x2="250" y2="480"/><line x1="300" y1="0" x2="300" y2="480"/><line x1="350" y1="0" x2="350" y2="480"/><line x1="400" y1="0" x2="400" y2="480"/><line x1="450" y1="0" x2="450" y2="480"/><line x1="500" y1="0" x2="500" y2="480"/><line x1="550" y1="0" x2="550" y2="480"/>
+      <line x1="0" y1="0" x2="600" y2="0"/><line x1="0" y1="50" x2="600" y2="50"/><line x1="0" y1="100" x2="600" y2="100"/><line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="200" x2="600" y2="200"/><line x1="0" y1="250" x2="600" y2="250"/><line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="350" x2="600" y2="350"/><line x1="0" y1="400" x2="600" y2="400"/><line x1="0" y1="450" x2="600" y2="450"/>
+    </g></svg>
+  <rect width="420" height="520" fill="url(#vstrip-4-1)"/>
+</svg>

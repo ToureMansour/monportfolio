@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 900" width="820" height="900" role="img">
+  <defs>
+    <linearGradient id="gfaq-large-5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d3128"/>
+      <stop offset="1" stop-color="#171310"/>
+    </linearGradient>
+    <radialGradient id="vfaq-large-5" cx="0.7" cy="0.25" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#1a1a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="820" height="900" fill="url(#gfaq-large-5)"/>
+  <svg x="0" y="0" width="600" height="480" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" opacity=".9">
+    <g fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".2">
+      <path d="M0 60 C 150 20, 450 100, 600 60"/><path d="M0 120 C 150 80, 450 160, 600 120"/><path d="M0 180 C 150 140, 450 220, 600 180"/><path d="M0 240 C 150 200, 450 280, 600 240"/><path d="M0 300 C 150 260, 450 340, 600 300"/><path d="M0 360 C 150 320, 450 400, 600 360"/><path d="M0 420 C 150 380, 450 460, 600 420"/>
+    </g></svg>
+  <rect width="820" height="900" fill="url(#vfaq-large-5)"/>
+</svg>
