@@ -10,6 +10,7 @@ export default function Projects() {
 
   return (
     <>
+      {/* 1 — Bannière */}
       <PageBanner
         title={t(ui.banner.projects.title)}
         text={t(ui.banner.projects.text)}
@@ -32,7 +33,7 @@ export default function Projects() {
             className="mb-14"
           />
 
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div>
             {projects.map((project, i) => (
               <ProjectCard key={project.slug} project={project} index={i} />
             ))}

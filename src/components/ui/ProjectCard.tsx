@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import type { Project } from '../../data/types';
 import { useLang } from '../../hooks/useLang';
 import { EASE, viewportOnce } from '../../lib/animations';
+import { cn } from '../../lib/utils';
 
 type Props = {
   project: Project;
@@ -11,8 +12,13 @@ type Props = {
   className?: string;
 };
 
+/**
+ * Ligne projet éditoriale : uniquement la couverture et le nom,
+ * dans une composition alternée. Le détail vit sur sa propre page.
+ */
 export function ProjectCard({ project, index = 0, className }: Props) {
   const { t } = useLang();
+  const reversed = index % 2 === 1;
 
   return (
     <motion.article
@@ -24,14 +30,19 @@ export function ProjectCard({ project, index = 0, className }: Props) {
         ease: EASE,
         delay: Math.min(index * 0.06, 0.24),
       }}
-      className={`group overflow-hidden border border-line bg-white transition-colors duration-300 hover:border-ink ${className ?? ''}`}
+      className={cn('group border-b border-line first:border-t', className)}
     >
       <Link
         to={`/projects/${project.slug}`}
         aria-label={t(project.title)}
-        className="flex h-full flex-col"
+        className="grid items-center gap-6 py-9 md:grid-cols-2 md:gap-14 md:py-12"
       >
-        <div className="relative overflow-hidden bg-charcoal">
+        <div
+          className={cn(
+            'relative overflow-hidden bg-charcoal',
+            reversed && 'md:order-2',
+          )}
+        >
           <motion.div
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
@@ -52,7 +63,7 @@ export function ProjectCard({ project, index = 0, className }: Props) {
           </motion.div>
 
           <span className="absolute left-0 top-0 bg-ink px-3 py-2 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-white">
-            {project.year}
+            {String(index + 1).padStart(2, '0')}
           </span>
 
           <span
@@ -61,31 +72,20 @@ export function ProjectCard({ project, index = 0, className }: Props) {
           />
         </div>
 
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <p className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-muted">
+        <div className={cn('md:px-2', reversed && 'md:order-1')}>
+          <p className="font-mono text-[0.625rem] uppercase tracking-[0.24em] text-muted">
             {t(project.category)}
+            <span aria-hidden className="mx-2 text-line">
+              ·
+            </span>
+            {project.year}
           </p>
 
-          <h2 className="mt-3 font-display text-2xl font-black uppercase leading-tight tracking-[-0.035em] text-ink transition-colors duration-300 group-hover:text-accent">
+          <h2 className="mt-4 font-display text-[clamp(2.25rem,6vw,4.75rem)] font-black uppercase leading-[0.88] tracking-[-0.035em] text-ink transition-colors duration-300 group-hover:text-accent">
             {t(project.title)}
           </h2>
 
-          <p className="mt-3 line-clamp-3 text-[0.8125rem] leading-[1.8] text-muted">
-            {t(project.summary)}
-          </p>
-
-          <ul className="mt-5 flex flex-wrap gap-1.5">
-            {project.stack.slice(0, 3).map((technology) => (
-              <li
-                key={technology}
-                className="border border-line px-2 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted"
-              >
-                {technology}
-              </li>
-            ))}
-          </ul>
-
-          <span className="mt-auto inline-flex items-center gap-3 pt-6 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-graphite">
+          <span className="mt-7 inline-flex items-center gap-3 font-mono text-[0.625rem] uppercase tracking-[0.24em] text-graphite">
             {t({ fr: 'Voir le projet', en: 'View project' })}
             <span className="flex size-9 items-center justify-center border border-line transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
               <ArrowUpRight className="size-4" />

@@ -121,44 +121,72 @@ export default function Blog() {
             })}
           </div>
 
-          {featuredContent.length > 0 ? (
-            <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-3">
-              {featuredContent.map((post) => (
-                <a
-                  key={post.href}
-                  href={post.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group/post flex flex-col bg-white transition-colors duration-300 hover:bg-paper"
-                >
-                  <div className="aspect-[4/3] overflow-hidden bg-paper">
-                    <img
-                      src={post.image}
-                      alt={t(post.title)}
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-500 group-hover/post:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
+          {channels.map((channel) => {
+            const posts = featuredContent.filter((post) => post.platform === channel.name);
+            if (!posts.length) return null;
+
+            return (
+              <section key={channel.name} className="mt-16 border-t border-line pt-8 first:mt-14">
+                <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+                  <div>
                     <p className="font-mono text-[0.5625rem] uppercase tracking-[0.22em] text-accent">
-                      {post.platform}
+                      {t({ fr: 'Publications', en: 'Posts' })}
                     </p>
-                    <h2 className="mt-3 font-display text-base font-bold uppercase leading-snug tracking-[0.01em] text-ink">
-                      {t(post.title)}
+                    <h2 className="mt-2 font-display text-2xl font-black uppercase tracking-[-0.02em] text-ink">
+                      {channel.name}
                     </h2>
-                    <span className="mt-auto flex items-center gap-2 pt-7 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-graphite">
-                      {t({ fr: 'Lire le contenu', en: 'Read the post' })}
-                      <ArrowUpRight
-                        aria-hidden
-                        className="size-3.5 text-accent transition-transform duration-300 group-hover/post:translate-x-0.5 group-hover/post:-translate-y-0.5"
-                        strokeWidth={1.8}
-                      />
-                    </span>
                   </div>
-                </a>
-              ))}
-            </div>
-          ) : null}
+                  <a
+                    href={channel.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-graphite transition-colors hover:text-accent"
+                  >
+                    {t({ fr: 'Voir le profil', en: 'View profile' })}
+                    <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={1.8} />
+                  </a>
+                </div>
+
+                <div className="grid gap-4 lg:grid-cols-3">
+                  {posts.map((post, index) => (
+                    <motion.a
+                      key={post.href}
+                      href={post.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={viewportOnce}
+                      transition={{ duration: 0.6, ease: EASE, delay: index * 0.07 }}
+                      className="group/post flex min-h-36 overflow-hidden border border-line bg-white transition-colors duration-300 hover:border-ink"
+                    >
+                      <div className="w-2/5 shrink-0 overflow-hidden bg-paper sm:w-36">
+                        <img
+                          src={post.image}
+                          alt=""
+                          loading="lazy"
+                          className="size-full object-cover transition-transform duration-500 group-hover/post:scale-105"
+                        />
+                      </div>
+                      <div className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-5">
+                        <h3 className="font-display text-sm font-bold uppercase leading-snug text-ink">
+                          {t(post.title)}
+                        </h3>
+                        <span className="mt-5 inline-flex items-center gap-2 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-graphite">
+                          {t({ fr: 'Lire la publication', en: 'Read post' })}
+                          <ArrowUpRight
+                            aria-hidden
+                            className="size-3.5 text-accent transition-transform duration-300 group-hover/post:translate-x-0.5 group-hover/post:-translate-y-0.5"
+                            strokeWidth={1.8}
+                          />
+                        </span>
+                      </div>
+                    </motion.a>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </section>
 
