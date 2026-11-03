@@ -41,7 +41,6 @@ export default function Blog() {
       <PageBanner
         title={t(ui.banner.blog.title)}
         text={t(ui.banner.blog.text)}
-        image={ui.banner.blog.image}
       />
 
       <section className="section-y bg-white">

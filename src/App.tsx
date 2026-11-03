@@ -1,7 +1,9 @@
 import { lazy, Suspense } from 'react';
+import { motion } from 'motion/react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { Layout, NOT_FOUND_HANDLE } from './components/layout/Layout';
 import { Preloader } from './components/layout/Preloader';
+import { site } from './data/site';
 import { LangProvider, useLang } from './hooks/useLang';
 import Home from './pages/Home';
 
@@ -21,13 +23,35 @@ function PageFallback() {
   const { t } = useLang();
   return (
     <div
-      className="grid min-h-[100svh] place-items-center bg-ink"
+      className="grid min-h-[62svh] place-items-center bg-paper px-6"
       role="status"
       aria-live="polite"
     >
-      <span className="font-mono text-[0.6875rem] uppercase tracking-[0.24em] text-white/40">
-        {t({ fr: 'Chargement…', en: 'Loading…' })}
-      </span>
+      <div className="w-full max-w-56 text-center">
+        <motion.img
+          src={site.logo}
+          alt=""
+          aria-hidden
+          className="mx-auto size-14 object-contain"
+          initial={{ opacity: 0.6, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, repeat: Infinity, repeatType: 'reverse' }}
+        />
+        <p className="mt-4 font-display text-sm font-bold uppercase tracking-[0.14em] text-ink">
+          {site.shortName}
+        </p>
+        <p className="mt-2 font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-muted">
+          {t({ fr: 'Préparation de la page', en: 'Preparing page' })}
+        </p>
+        <div className="mt-5 h-px overflow-hidden bg-line">
+          <motion.div
+            aria-hidden
+            className="h-full origin-left bg-accent"
+            animate={{ scaleX: [0, 0.82, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </div>
+      </div>
     </div>
   );
 }

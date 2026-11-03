@@ -15,6 +15,10 @@ type Props = {
   /** Route interne (`/about`) ou URL externe / `mailto:`. */
   buttonHref: string;
   className?: string;
+  firstImage?: string;
+  firstImageAlt?: L;
+  secondImage?: string;
+  secondImageAlt?: L;
 };
 
 const isInternal = (href: string) => href.startsWith('/') && !href.startsWith('//');
@@ -30,6 +34,10 @@ export function PrioritySection({
   button,
   buttonHref,
   className,
+  firstImage = '/images/placeholders/about-2.svg',
+  firstImageAlt = { fr: 'Capture d’interface', en: 'Interface screenshot' },
+  secondImage = '/images/placeholders/about-3.svg',
+  secondImageAlt = { fr: 'Architecture technique', en: 'Technical architecture' },
 }: Props) {
   const { t } = useLang();
 
@@ -95,8 +103,8 @@ export function PrioritySection({
             >
               <div className="aspect-[3/4] overflow-hidden">
                 <img
-                  src="/images/placeholders/about-2.svg"
-                  alt={t({ fr: 'Capture d’interface', en: 'Interface screenshot' })}
+                  src={firstImage}
+                  alt={t(firstImageAlt)}
                   loading="lazy"
                   decoding="async"
                   className="size-full object-cover grayscale transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108"
@@ -113,8 +121,8 @@ export function PrioritySection({
             >
               <div className="aspect-[3/4] overflow-hidden shadow-[0_28px_60px_-34px_rgba(26,26,26,0.55)]">
                 <img
-                  src="/images/placeholders/about-3.svg"
-                  alt={t({ fr: 'Architecture technique', en: 'Technical architecture' })}
+                  src={secondImage}
+                  alt={t(secondImageAlt)}
                   loading="lazy"
                   decoding="async"
                   className="size-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108"

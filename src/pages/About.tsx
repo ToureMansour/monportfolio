@@ -3,7 +3,6 @@ import { Cpu, Monitor, Server, Wrench } from 'lucide-react';
 import { PageBanner } from '../components/layout/PageBanner';
 import { LogoStrip } from '../components/layout/LogoStrip';
 import { PerfectTeam } from '../components/sections/PerfectTeam';
-import { QuoteBanner } from '../components/sections/QuoteBanner';
 import { WorkProcedure } from '../components/sections/WorkProcedure';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { education, experience, expertise, interests, languages, vision } from '../data/content';
@@ -211,11 +210,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      <QuoteBanner
-        quote={{ fr: 'Le travail bien fait et la grande qualité sont ma priorité', en: 'Hard work and great quality are my priority' }}
-        callLabel={{ fr: 'Appelez maintenant', en: 'Call now' }}
-      />
 
       <LogoStrip />
     </>

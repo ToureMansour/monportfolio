@@ -14,7 +14,6 @@ export default function Projects() {
       <PageBanner
         title={t(ui.banner.projects.title)}
         text={t(ui.banner.projects.text)}
-        image={ui.banner.projects.image}
       />
 
       <section className="section-y bg-sand">

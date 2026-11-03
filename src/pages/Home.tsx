@@ -99,10 +99,14 @@ export default function Home() {
         }}
         button={{ fr: 'Démarrer la conversation', en: 'Start the conversation' }}
         buttonHref={site.whatsapp}
+        firstImage="/images/home/priority-workspace.jpg"
+        firstImageAlt={{ fr: 'Développeur noir travaillant sur son ordinateur portable', en: 'Black developer working on his laptop' }}
+        secondImage="/images/home/priority-teamwork.jpg"
+        secondImageAlt={{ fr: 'Développeuse noire et développeur noir travaillant ensemble sur du code', en: 'Black woman and man developers collaborating on code' }}
         className="pt-20 sm:pt-24"
       />
 
-      {/* 7 — Why choose our services (vidéo) */}
+      {/* 7 — Pourquoi me choisir */}
       <WhyChoose
         eyebrow={{ fr: 'Pourquoi me choisir', en: 'Why choose me' }}
         titleLines={[
@@ -121,7 +125,9 @@ export default function Home() {
           { fr: 'Tests sur les parcours critiques', en: 'Tests on critical flows' },
           { fr: 'Déploiement reproductible', en: 'Reproducible deployment' },
         ]}
-        videoLeft
+        image="/images/home/method-review.jpg"
+        imageAlt={{ fr: 'Développeuse noire travaillant sur son ordinateur portable', en: 'Black woman developer working on her laptop' }}
+        imageLeft
       />
 
       {/* 8 — FAQ */}

@@ -4,32 +4,27 @@ import { useLang } from '../../hooks/useLang';
 import { EASE, viewportOnce } from '../../lib/animations';
 import { cn } from '../../lib/utils';
 import { BulletList } from '../ui/BulletList';
-import { VideoModal } from '../ui/VideoModal';
 
 type Props = {
   eyebrow: L;
   titleLines: string[];
   text: L;
   bullets: L[];
-  /** `videoLeft` = vignette à gauche, texte à droite. */
-  videoLeft?: boolean;
-  poster?: string;
-  videoSrc?: string;
+  image: string;
+  imageAlt: L;
+  /** `imageLeft` = image à gauche, texte à droite. */
+  imageLeft?: boolean;
   className?: string;
 };
 
-/**
- * « Why choice our services » : grande vignette vidéo avec bouton play
- * central (modale) d'un côté, titre + liste à puces de l'autre.
- */
 export function WhyChoose({
   eyebrow,
   titleLines,
   text,
   bullets,
-  videoLeft = true,
-  poster = '/images/placeholders/video-poster.svg',
-  videoSrc,
+  image,
+  imageAlt,
+  imageLeft = true,
   className,
 }: Props) {
   const { t } = useLang();
@@ -43,15 +38,18 @@ export function WhyChoose({
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={viewportOnce}
             transition={{ duration: 0.95, ease: EASE }}
+            className={cn(!imageLeft && 'lg:order-2')}
           >
-            <VideoModal
-              poster={poster}
-              alt={t({ fr: 'Aperçu vidéo de la méthode', en: 'Method video preview' })}
-              src={videoSrc}
+            <img
+              src={image}
+              alt={t(imageAlt)}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/10] w-full object-cover"
             />
           </motion.div>
 
-          <div className={cn(!videoLeft && 'lg:order-1')}>
+          <div className={cn(!imageLeft && 'lg:order-1')}>
             <motion.p
               className="eyebrow mb-5"
               initial={{ opacity: 0, y: 22 }}
@@ -62,24 +60,16 @@ export function WhyChoose({
               {t(eyebrow)}
             </motion.p>
 
-            <div className="overflow-hidden">
-              <motion.h2
-                className="title-lg text-ink"
-                initial={{ y: '110%' }}
-                whileInView={{ y: '0%' }}
-                viewport={viewportOnce}
-                transition={{ duration: 0.9, ease: EASE, delay: 0.08 }}
-              >
-                {titleLines.map((line, i) => (
-                  <span key={line + i} className="block">
-                    {line}
-                  </span>
-                ))}
-              </motion.h2>
-            </div>
+            <h2 className="title-lg text-ink">
+              {titleLines.map((line, i) => (
+                <span key={line + i} className="block">
+                  {line}
+                </span>
+              ))}
+            </h2>
 
             <motion.p
-              className="mt-6 max-w-[54ch] text-[0.9375rem] leading-[1.85] text-muted"
+              className="mt-4 max-w-[54ch] text-[0.9375rem] leading-[1.85] text-muted"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewportOnce}

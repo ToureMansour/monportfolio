@@ -8,13 +8,12 @@ type Props = {
   /** Titre de la page, déjà en capitales dans la source. */
   title: string;
   text: string;
-  image: string;
+  image?: string;
   className?: string;
 };
 
 /**
- * Bandeau de page : image sombre + overlay, titre en capitales aligné
- * à gauche, apparition en slide-up et parallaxe sur l'image de fond.
+ * Bandeau de page sombre avec image de fond facultative et titre aligné à gauche.
  */
 export function PageBanner({ title, text, image, className }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -35,19 +34,22 @@ export function PageBanner({ title, text, image, className }: Props) {
         className,
       )}
     >
-      {/* Fond + parallaxe */}
-      <motion.div className="absolute inset-0 -z-20" style={{ y }}>
-        <motion.img
-          src={image}
-          alt=""
-          aria-hidden
-          loading="eager"
-          decoding="async"
-          style={{ scale }}
-          className="size-full object-cover"
-        />
-      </motion.div>
-      <div aria-hidden className="absolute inset-0 -z-10 scrim" />
+      {image ? (
+        <>
+          <motion.div className="absolute inset-0 -z-20" style={{ y }}>
+            <motion.img
+              src={image}
+              alt=""
+              aria-hidden
+              loading="eager"
+              decoding="async"
+              style={{ scale }}
+              className="size-full object-cover"
+            />
+          </motion.div>
+          <div aria-hidden className="absolute inset-0 -z-10 scrim" />
+        </>
+      ) : null}
 
       <div className="container-x pb-14 pt-36 sm:pb-20 sm:pt-44">
         <motion.p
