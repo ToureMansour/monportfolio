@@ -54,8 +54,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang;
     document.title =
       lang === 'fr'
-        ? 'Mansour Touré | Développeur Backend Laravel, Web & Mobile'
-        : 'Mansour Toure | Laravel Backend, Web & Mobile Developer';
+        ? 'Mansour Touré | Développeur Web Full Stack'
+        : 'Mansour Toure | Full Stack Web Developer';
   }, [lang]);
 
   const value = useMemo<LangContextValue>(

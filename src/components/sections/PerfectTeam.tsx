@@ -6,8 +6,16 @@ import { cn } from '../../lib/utils';
 import { BulletList } from '../ui/BulletList';
 import { RevealImage } from '../ui/RevealImage';
 import { SectionHeading } from '../ui/SectionHeading';
+import { socialIcon, type SocialKey } from '../ui/SocialIcons';
 import { Stats } from '../ui/Stats';
 import type { L } from '../../data/types';
+
+type SocialLink = {
+  key: SocialKey;
+  label: string;
+  href: string;
+  external?: boolean;
+};
 
 type Props = {
   eyebrow: L;
@@ -20,6 +28,7 @@ type Props = {
   imageLeft?: boolean;
   className?: string;
   withStats?: boolean;
+  socials?: SocialLink[];
 };
 
 /**
@@ -36,6 +45,7 @@ export function PerfectTeam({
   imageLeft = true,
   className,
   withStats = true,
+  socials,
 }: Props) {
   const { t } = useLang();
 
@@ -85,6 +95,28 @@ export function PerfectTeam({
               className="mt-9"
               icon="arrow"
             />
+
+            {socials?.length ? (
+              <ul className="mt-8 flex items-center gap-2.5">
+                {socials.map((social) => {
+                  const Icon = socialIcon(social.key);
+                  return (
+                    <li key={social.key}>
+                      <a
+                        href={social.href}
+                        {...(social.external === false
+                          ? {}
+                          : { target: '_blank', rel: 'noreferrer noopener' })}
+                        aria-label={social.label}
+                        className="grid size-10 place-items-center border border-line text-ink transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-white"
+                      >
+                        <Icon className="size-4" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
 
             {withStats ? <Stats items={stats} className="mt-12" /> : null}
           </div>

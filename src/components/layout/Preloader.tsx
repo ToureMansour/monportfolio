@@ -52,14 +52,14 @@ export function Preloader() {
           aria-hidden
         >
           <div className="w-[min(20rem,72vw)] text-center">
-            <motion.p
-              className="font-display text-[0.8125rem] font-bold uppercase tracking-[0.32em] text-white"
-              initial={{ opacity: 0, letterSpacing: '0.5em' }}
-              animate={{ opacity: 1, letterSpacing: '0.32em' }}
+            <motion.img
+              src={site.logo}
+              alt={site.name}
+              className="mx-auto size-16 object-contain"
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, ease: EASE }}
-            >
-              {site.initials}
-            </motion.p>
+            />
 
             <div className="mt-5 h-px w-full overflow-hidden bg-white/15">
               <motion.div

@@ -1,18 +1,20 @@
+import { MessageCircle } from 'lucide-react';
 import { useLang } from '../hooks/useLang';
-import { Hero } from '../components/sections/Hero';import { ServiceCards } from '../components/sections/ServiceCards';
+import { Hero } from '../components/sections/Hero';
+import { ServiceCards } from '../components/sections/ServiceCards';
 import { PerfectTeam } from '../components/sections/PerfectTeam';
 import { WorkProcedure } from '../components/sections/WorkProcedure';
 import { ImageStrip } from '../components/sections/ImageStrip';
 import { PrioritySection } from '../components/sections/PrioritySection';
 import { WhyChoose } from '../components/sections/WhyChoose';
 import { LogoStrip } from '../components/layout/LogoStrip';
+import { Accordion } from '../components/ui/Accordion';
 import { SectionHeading } from '../components/ui/SectionHeading';
-import { TestimonialSlider } from '../components/ui/TestimonialSlider';
-import { testimonials } from '../data/content';
+import { faqHome } from '../data/faq';
 import { site } from '../data/site';
 
 export default function Home() {
-  const { t } = useLang();
+  const { t, ui } = useLang();
 
   return (
     <>
@@ -24,19 +26,24 @@ export default function Home() {
           t({ fr: 'qui tiennent', en: 'built to last' }),
         ]}
         text={t({
-          fr: 'Développeur backend Laravel et Node, et développeur web et mobile. Je transforme des besoins complexes en APIs robustes et en interfaces sobres, depuis Abomey-Calavi.',
-          en: 'Laravel and Node backend developer, and web and mobile developer. I turn complex requirements into robust APIs and clean interfaces, based in Abomey-Calavi.',
+          fr: 'Développeur web full stack, spécialisé PHP/Laravel et React. Je transforme des besoins complexes en APIs robustes et en interfaces intuitives, depuis Abomey-Calavi.',
+          en: 'Full stack web developer, specialised in PHP/Laravel and React. I turn complex requirements into robust APIs and intuitive interfaces, based in Abomey-Calavi.',
         })}
         primaryLabel={t({ fr: 'Voir mes projets', en: 'View my projects' })}
         primaryTo="/projects"
         secondaryLabel={t({ fr: 'Télécharger mon CV', en: 'Download my CV' })}
         secondaryHref={site.cv}
         secondaryDownload
-        scrollLabel={t({ fr: 'Faire défiler', en: 'Scroll' })}
+        scrollLabel={t(ui.common.scroll)}
       />
 
       {/* 2 — Cartes de services qui chevauchent le bas du hero */}
-      <ServiceCards className="relative z-10 -mt-16 sm:-mt-20" />
+      <ServiceCards
+        className="relative z-10 -mt-16 sm:-mt-20"
+        heading
+        limit={3}
+        viewAll
+      />
 
       {/* 3 — Perfect team */}
       <PerfectTeam
@@ -46,18 +53,18 @@ export default function Home() {
           t({ fr: 'pour votre projet', en: 'for your project' }),
         ]}
         text={{
-          fr: 'Je travaille seul ou en petite équipe, selon la taille du projet. Dans les deux cas, vous obtenez le même niveau d’exigence : un code lisible, un périmètre écrit, et une mise en production qui ne demande pas de heroes.',
-          en: 'I work solo or in a small team, depending on project size. Either way you get the same level of rigour: readable code, a written scope, and a deployment that requires no heroism.',
+          fr: 'Développeur web full stack spécialisé PHP/Laravel et React, je travaille seul ou en petite équipe selon la taille du projet. Dans les deux cas, vous obtenez le même niveau d’exigence : un code lisible, un périmètre écrit et une mise en production maîtrisée.',
+          en: 'A full stack web developer specialised in PHP/Laravel and React, I work solo or in a small team depending on project size. Either way you get the same level of rigour: readable code, a written scope and a controlled deployment.',
         }}
         bullets={[
-          { fr: 'Architecture modulaire et testée', en: 'Modular, tested architecture' },
-          { fr: 'APIs REST documentées en OpenAPI', en: 'REST APIs documented in OpenAPI' },
-          { fr: 'Interfaces React et React Native', en: 'React and React Native interfaces' },
-          { fr: 'Intégration d’intelligence artificielle', en: 'Artificial intelligence integration' },
-          { fr: 'Déploiement et accompagnement', en: 'Deployment and support' },
-          { fr: 'Formation de votre équipe', en: 'Training for your team' },
+          { fr: 'PHP, Laravel & Node.js', en: 'PHP, Laravel & Node.js' },
+          { fr: 'React, React Native & TypeScript', en: 'React, React Native & TypeScript' },
+          { fr: 'APIs REST & architecture en couches', en: 'REST APIs & layered architecture' },
+          { fr: 'MySQL, PostgreSQL & SQL Server', en: 'MySQL, PostgreSQL & SQL Server' },
+          { fr: 'Docker & notions CI/CD', en: 'Docker & CI/CD basics' },
+          { fr: 'Assistants IA & documentation', en: 'AI assistants & documentation' },
         ]}
-        image="/images/placeholders/about-large.svg"
+        image={site.profileHome}
         imageAlt={{ fr: 'Mansour Touré au travail', en: 'Mansour Touré working' }}
         imageLeft
         className="pt-10 sm:pt-16"
@@ -91,7 +98,7 @@ export default function Home() {
           en: 'I prefer shipping fewer features, but correct ones. A product your team understands, tests and evolves is worth more than a catalogue of features nobody dares touch.',
         }}
         button={{ fr: 'Démarrer la conversation', en: 'Start the conversation' }}
-        buttonHref={`mailto:${site.email}`}
+        buttonHref={site.whatsapp}
         className="pt-20 sm:pt-24"
       />
 
@@ -117,24 +124,36 @@ export default function Home() {
         videoLeft
       />
 
-      {/* 8 — Testimonials */}
+      {/* 8 — FAQ */}
       <section className="section-y bg-white">
         <div className="container-x">
-          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
-            <SectionHeading
-              eyebrow={t({ fr: 'Avis clients', en: 'Testimonials' })}
-              titleLines={[
-                t({ fr: 'Nos clients', en: 'Our testimonials' }),
-                t({ fr: 'parlent de nous', en: 'from best clients' }),
-              ]}
-              titleClassName="title-lg text-ink"
-              text={t({
-                fr: 'Trois clients, trois contextes différents, une constante : ils ont pu reprendre le projet sans moi.',
-                en: 'Three clients, three different contexts, one constant: they were able to carry the project on without me.',
-              })}
-            />
+          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
+            <div>
+              <SectionHeading
+                eyebrow={t({ fr: 'FAQ', en: 'FAQ' })}
+                titleLines={[
+                  t({ fr: 'Questions', en: 'Frequently' }),
+                  t({ fr: 'fréquentes', en: 'asked questions' }),
+                ]}
+                titleClassName="title-lg text-ink"
+                text={t({
+                  fr: 'Les réponses aux questions qui reviennent le plus. Pour tout le reste, écrivez-moi directement sur WhatsApp.',
+                  en: 'Answers to the most common questions. For anything else, message me directly on WhatsApp.',
+                })}
+              />
 
-            <TestimonialSlider items={testimonials} />
+              <a
+                href={site.whatsapp}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="group/wa mt-8 inline-flex h-12 items-center justify-center gap-2.5 border border-ink px-6 font-display text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-white"
+              >
+                <MessageCircle aria-hidden className="size-4" strokeWidth={1.8} />
+                {t({ fr: 'Une autre question ? WhatsApp', en: 'Another question? WhatsApp' })}
+              </a>
+            </div>
+
+            <Accordion items={faqHome} defaultOpen={0} />
           </div>
         </div>
       </section>

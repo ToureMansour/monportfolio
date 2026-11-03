@@ -27,7 +27,28 @@ export type Service = {
   slug: string;
   title: L;
   text: L;
-  icon: 'code' | 'server' | 'layers' | 'sparkles' | 'mobile' | 'database';
+  icon:
+    | 'code'
+    | 'server'
+    | 'layers'
+    | 'sparkles'
+    | 'mobile'
+    | 'database'
+    | 'globe'
+    | 'cart'
+    | 'wrench';
+  /** Présentation longue affichée sur la page de détail. */
+  intro: L;
+  /** Ce qui est proposé dans la prestation. */
+  offerings: L[];
+  /** Déroulé de la prestation. */
+  process: L[];
+  /** Ce que le client doit fournir pour démarrer. */
+  requirements: L[];
+  /** Tarif indicatif. */
+  pricing: L;
+  /** Délai indicatif. */
+  duration: L;
 };
 
 export type SkillGroup = {
@@ -41,6 +62,13 @@ export type ExperienceEntry = {
   company: L;
   period: L;
   points: L[];
+};
+
+export type EducationEntry = {
+  degree: L;
+  field: L;
+  school: L;
+  year: string;
 };
 
 export type TeamMember = {

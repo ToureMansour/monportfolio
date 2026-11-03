@@ -15,15 +15,15 @@ export function Logo({ className, compact = false }: { className?: string; compa
       aria-label={`${site.name} — accueil`}
       className={cn('group/logo flex items-center gap-3', className)}
     >
-      <span
-        className={cn(
-          'grid shrink-0 place-items-center bg-accent font-display font-bold text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/logo:rotate-[-8deg]',
-          compact ? 'size-8 text-[0.7rem]' : 'size-10 text-[0.8rem]',
-        )}
+      <img
+        src={site.logo}
+        alt=""
         aria-hidden
-      >
-        {site.initials}
-      </span>
+        className={cn(
+          'shrink-0 object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/logo:rotate-[-8deg]',
+          compact ? 'size-9' : 'size-11',
+        )}
+      />
       <span className="flex flex-col leading-none">
         <span
           className={cn(

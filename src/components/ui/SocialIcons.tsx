@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
+import { siTiktok } from 'simple-icons';
 
 type Props = { className?: string; size?: number };
 
@@ -18,9 +19,25 @@ export function WhatsAppIcon({ className, size = 24 }: Props) {
   );
 }
 
+export function TikTokIcon({ className, size = 24 }: Props) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      style={{ width: size, height: size }}
+      className={className}
+      aria-hidden
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d={siTiktok.path} />
+    </svg>
+  );
+}
+
 const registry = {
   github: Github,
   linkedin: Linkedin,
+  tiktok: TikTokIcon,
   whatsapp: WhatsAppIcon,
   mail: Mail,
 } as const;

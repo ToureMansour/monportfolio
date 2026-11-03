@@ -5,7 +5,7 @@ import { cn } from '../../lib/utils';
 import { Reveal, Stagger, StaggerItem } from './Reveal';
 
 type Props = {
-  items: L[];
+  items: readonly L[];
   /** 1 colonne (mobile) ou 2 colonnes dès le breakpoint md. */
   columns?: 1 | 2;
   className?: string;

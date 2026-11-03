@@ -208,7 +208,7 @@ export function Hero({
             e.preventDefault();
             window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'smooth' });
           }}
-          className="group/scroll absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2.5 sm:flex"
+          className="group/scroll absolute bottom-24 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2.5 sm:flex lg:bottom-28"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.3 }}

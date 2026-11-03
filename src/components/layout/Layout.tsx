@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router-dom';
 import { useLang } from '../../hooks/useLang';
@@ -33,26 +33,18 @@ export function Layout() {
 
       <Header tone={isNotFound || pathname === '/' ? 'overlay' : 'solid'} />
 
-      <main id="main">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={pathname}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
-          >
-            {/* Rideau sombre qui balaie l'écran entre deux pages */}
-            <motion.div
-              aria-hidden
-              className="pointer-events-none fixed inset-0 z-[150] origin-top bg-ink"
-              initial={{ scaleY: 1 }}
-              animate={{ scaleY: 0 }}
-              transition={{ duration: 0.6, ease: EASE, delay: 0.08 }}
-            />
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+      <main id="main" className="relative">
+        {/* Rideau sombre qui balaie l'écran entre deux pages. Le contenu
+            suivant est déjà monté dessous : plus de flash blanc. */}
+        <motion.div
+          key={pathname}
+          aria-hidden
+          className="pointer-events-none fixed inset-0 z-[150] origin-top bg-ink"
+          initial={{ scaleY: 1 }}
+          animate={{ scaleY: 0 }}
+          transition={{ duration: 0.55, ease: EASE }}
+        />
+        <Outlet />
       </main>
 
       <CtaBanner title={ui.cta.title} text={ui.cta.text} button={ui.cta.button} />

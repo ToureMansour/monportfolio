@@ -74,9 +74,8 @@ export const ui: Record<Lang, UI> = {
       { label: { fr: 'À propos', en: 'About Us' }, href: '/about' },
       { label: { fr: 'Services', en: 'Services' }, href: '/services' },
       { label: { fr: 'Projets', en: 'Projects' }, href: '/projects' },
-      { label: { fr: 'Galerie', en: 'Gallery' }, href: '/gallery' },
-      { label: { fr: 'FAQ', en: 'FAQ' }, href: '/faq' },
-      { label: { fr: 'Blog', en: 'Blog' }, href: '/blog' },
+      { label: { fr: 'Contenus', en: 'Content' }, href: '/blog' },
+      { label: { fr: 'Contact', en: 'Contact' }, href: '/contact' },
     ],
     headerCta: { fr: 'Me contacter', en: 'Contact me' },
     menuOpen: { fr: 'Ouvrir le menu', en: 'Open menu' },
@@ -86,32 +85,40 @@ export const ui: Record<Lang, UI> = {
       about: {
         title: { fr: 'À propos', en: 'About Us' },
         text: {
-          fr: 'Developer backend Laravel & Node, passionné par des produits numériques propres, rapides et durables.',
-          en: 'Laravel & Node backend developer, passionate about clean, fast and long-lasting digital products.',
+          fr: 'Développeur web et mobile passionné par des produits numériques propres, rapides et durables.',
+          en: 'Web and mobile developer passionate about clean, fast and long-lasting digital products.',
         },
         image: '/images/placeholders/banner.svg',
       },
       services: {
         title: { fr: 'Nos services', en: 'Our Services' },
         text: {
-          fr: 'Architecture, APIs REST, applications mobiles et intelligence artificielle appliqués à vos produits.',
-          en: 'Architecture, REST APIs, mobile apps and artificial intelligence applied to your products.',
+          fr: 'APIs, applications web et mobiles, sites vitrines, e-commerce, IA et maintenance : des solutions adaptées à votre activité.',
+          en: 'APIs, web and mobile apps, showcase sites, e-commerce, AI and maintenance: solutions tailored to your business.',
         },
         image: '/images/placeholders/cta-banner.svg',
       },
       projects: {
         title: { fr: 'Projets', en: 'Projects' },
         text: {
-          fr: 'Une sélection de plateformes, d’applications mobiles et d’outils métiers livrés en production.',
-          en: 'A selection of platforms, mobile apps and business tools shipped to production.',
+          fr: 'Une sélection de plateformes, d’applications web et mobiles et d’outils métiers livrés en production.',
+          en: 'A selection of platforms, web and mobile apps and business tools shipped to production.',
         },
-        image: '/images/placeholders/banner.svg',
+        image: '/alldown.png',
       },
       gallery: {
         title: { fr: 'Galerie', en: 'Portfolio Gallery' },
         text: {
           fr: 'Interfaces, architectures et écrans produits conçus et construits de bout en bout.',
           en: 'Interfaces, architectures and product screens designed and built end to end.',
+        },
+        image: '/images/placeholders/cta-banner.svg',
+      },
+      contact: {
+        title: { fr: 'Contact', en: 'Contact' },
+        text: {
+          fr: 'Une idée, un projet ou une question ? Écrivez-moi sur WhatsApp ou par e-mail, je réponds sous 24 h.',
+          en: 'An idea, a project or a question? Reach me on WhatsApp or by email, I reply within 24 hours.',
         },
         image: '/images/placeholders/cta-banner.svg',
       },
@@ -124,12 +131,12 @@ export const ui: Record<Lang, UI> = {
         image: '/images/placeholders/banner.svg',
       },
       blog: {
-        title: { fr: 'Blog', en: 'Blog' },
+        title: { fr: 'Contenus', en: 'Content' },
         text: {
-          fr: 'Notes techniques, retours d’expérience et conseils pour construire mieux et plus vite.',
-          en: 'Technical notes, field feedback and advice to build better and faster.',
+          fr: 'Retrouvez mes contenus sur LinkedIn et TikTok : projets, astuces de développement et retours d’expérience.',
+          en: 'Find my content on LinkedIn and TikTok: projects, development tips and field feedback.',
         },
-        image: '/images/placeholders/cta-banner.svg',
+        image: '/portfolio.png',
       },
       post: {
         title: { fr: 'Article', en: 'Single Post' },
@@ -155,8 +162,8 @@ export const ui: Record<Lang, UI> = {
     footer: {
       aboutTitle: { fr: 'Information', en: 'Information' },
       aboutText: {
-        fr: 'Développeur backend et mobile basé au Bénin. Je conçois des APIs robustes et des interfaces sobres, pensées pour durer.',
-        en: 'Backend and mobile developer based in Benin. I design robust APIs and clean interfaces built to last.',
+        fr: 'Développeur web et mobile basé au Bénin. Je conçois des APIs robustes et des interfaces intuitives, pensées pour durer.',
+        en: 'Web and mobile developer based in Benin. I design robust APIs and intuitive interfaces built to last.',
       },
       navTitle: { fr: 'Navigation', en: 'Navigation' },
       contactTitle: { fr: 'Nous contacter', en: 'Contact Us' },
@@ -182,11 +189,7 @@ export const ui: Record<Lang, UI> = {
       quickTitle: { fr: 'Accès rapide', en: 'Quick links' },
       rights: { fr: 'Tous droits réservés.', en: 'All rights reserved.' },
       madeWith: { fr: 'Conçu et développé au Bénin', en: 'Designed and built in Benin' },
-      legal: [
-        { fr: 'Politique de confidentialité', en: 'Privacy Policy' },
-        { fr: 'Conditions générales', en: 'Terms' },
-        { fr: 'Cookies', en: 'Cookies' },
-      ],
+      legal: [],
     },
     backToTop: { fr: 'Retour en haut', en: 'Back to top' },
     preloader: { fr: 'Chargement', en: 'Loading' },
@@ -205,7 +208,7 @@ export const ui: Record<Lang, UI> = {
       goToSlide: { fr: 'Aller au témoignage', en: 'Go to testimonial' },
       downloadCv: { fr: 'Télécharger mon CV', en: 'Download my CV' },
       contactMe: { fr: 'Me contacter', en: 'Contact me' },
-      scroll: { fr: 'Faire défiler', en: 'Scroll' },
+      scroll: { fr: 'Explorez', en: 'Explore' },
       callNow: { fr: 'Appelez maintenant', en: 'Call now' },
       filterBy: { fr: 'Filtrer par catégorie', en: 'Filter by category' },
       zoomImage: { fr: 'Agrandir l’image', en: 'Zoom image' },
@@ -226,9 +229,8 @@ export const ui: Record<Lang, UI> = {
       { label: { fr: 'À propos', en: 'About Us' }, href: '/about' },
       { label: { fr: 'Services', en: 'Services' }, href: '/services' },
       { label: { fr: 'Projets', en: 'Projects' }, href: '/projects' },
-      { label: { fr: 'Galerie', en: 'Gallery' }, href: '/gallery' },
-      { label: { fr: 'FAQ', en: 'FAQ' }, href: '/faq' },
-      { label: { fr: 'Blog', en: 'Blog' }, href: '/blog' },
+      { label: { fr: 'Contenus', en: 'Content' }, href: '/blog' },
+      { label: { fr: 'Contact', en: 'Contact' }, href: '/contact' },
     ],
     headerCta: { fr: 'Me contacter', en: 'Contact me' },
     menuOpen: { fr: 'Ouvrir le menu', en: 'Open menu' },
@@ -238,32 +240,40 @@ export const ui: Record<Lang, UI> = {
       about: {
         title: { fr: 'À propos', en: 'About Us' },
         text: {
-          fr: 'Laravel & Node backend developer, passionate about clean, fast and long-lasting digital products.',
-          en: 'Laravel & Node backend developer, passionate about clean, fast and long-lasting digital products.',
+          fr: 'Web and mobile developer passionate about clean, fast and long-lasting digital products.',
+          en: 'Web and mobile developer passionate about clean, fast and long-lasting digital products.',
         },
         image: '/images/placeholders/banner.svg',
       },
       services: {
         title: { fr: 'Nos services', en: 'Our Services' },
         text: {
-          fr: 'Architecture, REST APIs, mobile apps and artificial intelligence applied to your products.',
-          en: 'Architecture, REST APIs, mobile apps and artificial intelligence applied to your products.',
+          fr: 'APIs, web and mobile apps, showcase sites, e-commerce, AI and maintenance: solutions tailored to your business.',
+          en: 'APIs, web and mobile apps, showcase sites, e-commerce, AI and maintenance: solutions tailored to your business.',
         },
         image: '/images/placeholders/cta-banner.svg',
       },
       projects: {
         title: { fr: 'Projets', en: 'Projects' },
         text: {
-          fr: 'A selection of platforms, mobile apps and business tools shipped to production.',
-          en: 'A selection of platforms, mobile apps and business tools shipped to production.',
+          fr: 'Une sélection de plateformes, d’applications web et mobiles et d’outils métiers livrés en production.',
+          en: 'A selection of platforms, web and mobile apps and business tools shipped to production.',
         },
-        image: '/images/placeholders/banner.svg',
+        image: '/alldown.png',
       },
       gallery: {
         title: { fr: 'Galerie', en: 'Portfolio Gallery' },
         text: {
           fr: 'Interfaces, architectures and product screens designed and built end to end.',
           en: 'Interfaces, architectures and product screens designed and built end to end.',
+        },
+        image: '/images/placeholders/cta-banner.svg',
+      },
+      contact: {
+        title: { fr: 'Contact', en: 'Contact' },
+        text: {
+          fr: 'Une idée, un projet ou une question ? Écrivez-moi sur WhatsApp ou par e-mail, je réponds sous 24 h.',
+          en: 'An idea, a project or a question? Reach me on WhatsApp or by email, I reply within 24 hours.',
         },
         image: '/images/placeholders/cta-banner.svg',
       },
@@ -276,12 +286,12 @@ export const ui: Record<Lang, UI> = {
         image: '/images/placeholders/banner.svg',
       },
       blog: {
-        title: { fr: 'Blog', en: 'Blog' },
+        title: { fr: 'Contenus', en: 'Content' },
         text: {
-          fr: 'Technical notes, field feedback and advice to build better and faster.',
-          en: 'Technical notes, field feedback and advice to build better and faster.',
+          fr: 'Retrouvez mes contenus sur LinkedIn et TikTok : projets, astuces de développement et retours d’expérience.',
+          en: 'Find my content on LinkedIn and TikTok: projects, development tips and field feedback.',
         },
-        image: '/images/placeholders/cta-banner.svg',
+        image: '/portfolio.png',
       },
       post: {
         title: { fr: 'Article', en: 'Single Post' },
@@ -307,8 +317,8 @@ export const ui: Record<Lang, UI> = {
     footer: {
       aboutTitle: { fr: 'Information', en: 'Information' },
       aboutText: {
-        fr: 'Backend and mobile developer based in Benin. I design robust APIs and clean interfaces built to last.',
-        en: 'Backend and mobile developer based in Benin. I design robust APIs and clean interfaces built to last.',
+        fr: 'Développeur web full stack basé au Bénin. Je conçois des APIs robustes et des interfaces intuitives, pensées pour durer.',
+        en: 'Full stack web developer based in Benin. I design robust APIs and intuitive interfaces built to last.',
       },
       navTitle: { fr: 'Navigation', en: 'Navigation' },
       contactTitle: { fr: 'Nous contacter', en: 'Contact Us' },
@@ -334,11 +344,7 @@ export const ui: Record<Lang, UI> = {
       quickTitle: { fr: 'Accès rapide', en: 'Quick links' },
       rights: { fr: 'Tous droits réservés.', en: 'All rights reserved.' },
       madeWith: { fr: 'Conçu et développé au Bénin', en: 'Designed and built in Benin' },
-      legal: [
-        { fr: 'Politique de confidentialité', en: 'Privacy Policy' },
-        { fr: 'Conditions générales', en: 'Terms' },
-        { fr: 'Cookies', en: 'Cookies' },
-      ],
+      legal: [],
     },
     backToTop: { fr: 'Retour en haut', en: 'Back to top' },
     preloader: { fr: 'Chargement', en: 'Loading' },
@@ -357,7 +363,7 @@ export const ui: Record<Lang, UI> = {
       goToSlide: { fr: 'Aller au témoignage', en: 'Go to testimonial' },
       downloadCv: { fr: 'Télécharger mon CV', en: 'Download my CV' },
       contactMe: { fr: 'Me contacter', en: 'Contact me' },
-      scroll: { fr: 'Faire défiler', en: 'Scroll' },
+      scroll: { fr: 'Explorez', en: 'Explore' },
       callNow: { fr: 'Appelez maintenant', en: 'Call now' },
       filterBy: { fr: 'Filtrer par catégorie', en: 'Filter by category' },
       zoomImage: { fr: 'Agrandir l’image', en: 'Zoom image' },

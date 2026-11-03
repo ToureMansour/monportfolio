@@ -1,10 +1,61 @@
 import { site } from './site';
-import type { Project, SkillGroup, ExperienceEntry, Testimonial, GalleryItem, TeamMember } from './types';
+import type {
+  L,
+  Project,
+  SkillGroup,
+  ExperienceEntry,
+  EducationEntry,
+  Testimonial,
+  GalleryItem,
+  TeamMember,
+} from './types';
 
 /* ------------------------------------------------------------------ */
 /* Projets — contenu conservé depuis l'ancienne version du site        */
 /* ------------------------------------------------------------------ */
 export const projects: Project[] = [
+  {
+    slug: 'alldown',
+    title: { fr: 'AllDown', en: 'AllDown' },
+    category: { fr: 'Next.js · Téléchargement média', en: 'Next.js · Media downloader' },
+    summary: {
+      fr: 'Téléchargeur de vidéos et de photos à partir d’un simple lien. L’extraction démarre automatiquement au collage, sans inscription ni filigrane.',
+      en: 'Video and photo downloader from a single link. Extraction starts automatically on paste, with no signup and no watermark.',
+    },
+    bullets: [
+      { fr: 'Extraction automatique au collage du lien', en: 'Automatic extraction when a link is pasted' },
+      { fr: 'Prise en charge des vidéos et des photos', en: 'Support for videos and photos' },
+      { fr: 'Sans inscription et sans filigrane', en: 'No signup and no watermark' },
+      { fr: 'Traitement des liens publics uniquement', en: 'Public links only' },
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    image: '/alldown.png',
+    link: 'https://alldown-two.vercel.app/',
+    year: '2026',
+    client: { fr: 'Projet personnel', en: 'Personal project' },
+    gallery: true,
+  },
+  {
+    slug: 'dossy',
+    title: { fr: 'Dossy', en: 'Dossy' },
+    category: { fr: 'React · Gestion de dépenses', en: 'React · Expense management' },
+    summary: {
+      fr: 'Application de gestion des dépenses au quotidien : suivi des achats, catégories, budgets et visualisation claire de l’équilibre financier.',
+      en: 'Everyday expense management app: track purchases, categories, budgets and get a clear view of your financial balance.',
+    },
+    bullets: [
+      { fr: 'Ajout et suivi des dépenses', en: 'Add and track expenses' },
+      { fr: 'Catégorisation et budgets', en: 'Categories and budgets' },
+      { fr: 'Vue synthétique des dépenses', en: 'Clear spending overview' },
+      { fr: 'Interface responsive et rapide', en: 'Fast responsive interface' },
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vercel'],
+    image: '/dossy.png',
+    link: 'http://dossy-sigma.vercel.app/',
+    year: '2026',
+    client: { fr: 'Projet personnel', en: 'Personal project' },
+    gallery: true,
+  },
   {
     slug: 'portfolio-professionnel',
     title: { fr: 'Portfolio Professionnel', en: 'Professional Portfolio' },
@@ -68,21 +119,21 @@ export const projects: Project[] = [
     gallery: true,
   },
   {
-    slug: 'mediconseil',
-    title: { fr: 'MediConseil', en: 'MediConseil' },
-    category: { fr: 'Node.js · IA', en: 'Node.js · AI' },
+    slug: 'leo_market',
+    title: { fr: 'Leo Market', en: 'Leo Market' },
+    category: { fr: 'React · E‑commerce', en: 'React · E‑commerce' },
     summary: {
-      fr: 'Chatbot médical intelligent pour la recommandation de traitements basé sur l’IA. Votre partenaire de santé avec triage 24/7 et accès aux dossiers patients.',
-      en: 'Intelligent medical chatbot for treatment recommendations powered by AI. Your health partner with 24/7 triage and patient record access.',
+      fr: 'Plateforme de e‑commerce full‑stack avec panier, paiement Mobile Money et gestion des commandes.',
+      en: 'Full‑stack e‑commerce platform with cart, Mobile Money payment and order management.',
     },
     bullets: [
-      { fr: 'Triage médical 24/7', en: '24/7 medical triage' },
-      { fr: 'Recommandation de traitements', en: 'Treatment recommendations' },
-      { fr: 'Accès aux dossiers patients', en: 'Patient record access' },
-      { fr: 'API Express + base MySQL', en: 'Express API + MySQL database' },
+      { fr: 'Panier et paiement Mobile Money', en: 'Cart and Mobile Money payment' },
+      { fr: 'Gestion des commandes', en: 'Order management' },
+      { fr: 'Interface responsive et rapide', en: 'Fast responsive interface' },
+      { fr: 'Déploiement sur Vercel', en: 'Deployed on Vercel' },
     ],
-    stack: ['Node.js', 'Express.js', 'JavaScript', 'MySQL', 'IA'],
-    image: '/mediconseil.png',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vercel'],
+    image: '/leo_market.png',
     year: '2025',
     client: { fr: 'Projet personnel', en: 'Personal project' },
     gallery: true,
@@ -96,30 +147,51 @@ export const expertise: SkillGroup[] = [
   {
     title: { fr: 'Frontend', en: 'Frontend' },
     icon: 'monitor',
-    skills: ['React', 'TypeScript', 'React Native', 'Tailwind CSS', 'HTML/CSS'],
+    skills: ['React.js', 'React Native', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS'],
   },
   {
     title: { fr: 'Backend', en: 'Backend' },
     icon: 'server',
-    skills: ['Laravel', 'Node.js', 'Express', 'PHP', 'REST APIs'],
+    skills: ['PHP', 'Laravel', 'Node.js', 'Express.js', 'Java', 'Spring Boot'],
   },
   {
-    title: { fr: 'Architecture & API', en: 'Architecture & API' },
+    title: { fr: 'Données & API', en: 'Data & API' },
     icon: 'cpu',
-    skills: ['Clean Architecture', 'MySQL', 'Modularisation', 'Auth', 'OpenAPI'],
+    skills: [
+      'MySQL',
+      'PostgreSQL',
+      'SQL Server',
+      'API REST',
+      'Architecture en couches',
+      'Controller–Service–Repository',
+    ],
   },
   {
     title: { fr: 'Outils & DevOps', en: 'Tools & DevOps' },
     icon: 'wrench',
-    skills: ['Git', 'Vite', 'Vercel', 'Postman', 'Docker'],
+    skills: [
+      'Git',
+      'GitHub',
+      'Docker',
+      'CI/CD',
+      'Postman',
+      'VS Code',
+      'Slack',
+      'Jira',
+      'Trello',
+      'Méthodes agiles',
+      'Tests & revues de code',
+      'Documentation technique',
+      'Assistants IA',
+    ],
   },
 ];
 
 export const vision = {
   title: { fr: 'Vision technique', en: 'Technical vision' },
   text: {
-    fr: 'Spécialisé dans l’écosystème full-stack, je privilégie des architectures propres (Clean Architecture) et évolutives. Mon expertise me permet de transformer des besoins complexes en solutions numériques fluides et performantes.',
-    en: 'Specialising in the full-stack ecosystem, I favour clean and scalable (Clean Architecture) designs. It lets me turn complex requirements into fluid, high-performing digital solutions.',
+    fr: 'Développeur web full stack spécialisé PHP/Laravel et React, je privilégie des architectures en couches, testables et évolutives. J’utilise aussi les assistants IA pour accélérer le développement, toujours avec relecture et validation du code produit.',
+    en: 'Full stack web developer specialised in PHP/Laravel and React, I favour layered, testable and scalable architectures. I also use AI assistants to speed up development, always reviewing and validating the generated code.',
   },
 };
 
@@ -128,36 +200,125 @@ export const vision = {
 /* ------------------------------------------------------------------ */
 export const experience: ExperienceEntry[] = [
   {
-    role: { fr: 'Développeur Web & Mobile', en: 'Web & Mobile Developer' },
-    company: { fr: 'Indépendant', en: 'Freelance' },
-    period: { fr: 'Juillet 2025 — Présent', en: 'July 2025 — Present' },
+    role: { fr: 'Développeur Web PHP/Laravel', en: 'PHP/Laravel Web Developer' },
+    company: { fr: 'IWAJU TECH — Calavi', en: 'IWAJU TECH — Calavi' },
+    period: { fr: 'Juin 2025 — Octobre 2026', en: 'June 2025 — October 2026' },
     points: [
       {
-        fr: 'Développement et optimisation d’applications mobiles performantes.',
-        en: 'Development and optimisation of high-performance mobile applications.',
+        fr: 'Développement et maintenance corrective et évolutive d’applications web avec Laravel.',
+        en: 'Development and corrective/evolutionary maintenance of Laravel web applications.',
       },
       {
-        fr: 'Migration technologique de Flutter vers React Native pour une meilleure maintenabilité.',
-        en: 'Technology migration from Flutter to React Native for better maintainability.',
+        fr: 'Conception, développement et intégration d’APIs REST.',
+        en: 'Design, development and integration of REST APIs.',
       },
       {
-        fr: 'Conception et intégration d’APIs REST robustes.',
-        en: 'Design and integration of robust REST APIs.',
+        fr: 'Analyse et correction d’anomalies, amélioration des performances.',
+        en: 'Bug analysis and fixes, performance improvements.',
       },
       {
-        fr: 'Mise en œuvre d’architectures modulaires (RCS) pour des systèmes évolutifs.',
-        en: 'Implementation of modular architectures (RCS) for scalable systems.',
+        fr: 'Travail sur MySQL, PostgreSQL et SQL Server, avec Git/GitHub en équipe.',
+        en: 'Work with MySQL, PostgreSQL and SQL Server, using Git/GitHub in a team.',
+      },
+      {
+        fr: 'Participation aux tests, revues de code, déploiements et documentation technique.',
+        en: 'Testing, code reviews, deployments and technical documentation.',
+      },
+    ],
+  },
+  {
+    role: { fr: 'Développeur Web & Mobile', en: 'Web & Mobile Developer' },
+    company: { fr: 'Indépendant — projets personnels', en: 'Freelance — personal projects' },
+    period: { fr: '2024 — Présent', en: '2024 — Present' },
+    points: [
+      {
+        fr: 'Conception de produits web avec React, TypeScript et Tailwind CSS.',
+        en: 'Web product design with React, TypeScript and Tailwind CSS.',
+      },
+      {
+        fr: 'Développement d’APIs et d’applications mobiles avec React Native.',
+        en: 'API and mobile app development with React Native.',
+      },
+      {
+        fr: 'Mise en ligne, documentation et accompagnement des utilisateurs.',
+        en: 'Deployment, documentation and user support.',
       },
     ],
   },
 ];
 
-export const education = {
-  degree: { fr: 'Licence Professionnelle', en: 'Professional Bachelor' },
-  field: { fr: 'Système Informatique et Logiciel', en: 'Computer Systems and Software' },
-  school: { fr: 'ESM-BENIN Calavi', en: 'ESM-BENIN Calavi' },
-  year: '2025',
-};
+export const education: EducationEntry[] = [
+  {
+    degree: { fr: 'Licence en Informatique', en: 'Bachelor in Computer Science' },
+    field: { fr: 'Systèmes informatiques et logiciels', en: 'Computer systems and software' },
+    school: { fr: 'ESM Bénin — Calavi', en: 'ESM Benin — Calavi' },
+    year: '2025',
+  },
+  {
+    degree: { fr: 'Formation en Développement Web', en: 'Web Development Training' },
+    field: { fr: 'Développement web full stack', en: 'Full stack web development' },
+    school: { fr: 'MEGATECH — Vedoko', en: 'MEGATECH — Vedoko' },
+    year: '2024',
+  },
+  {
+    degree: { fr: 'Baccalauréat Série D', en: 'Baccalaureate — Science D' },
+    field: { fr: 'Sciences', en: 'Sciences' },
+    school: { fr: 'AGASSA-GODOMEY', en: 'AGASSA-GODOMEY' },
+    year: '2021',
+  },
+];
+
+export const languages = [
+  { name: { fr: 'Français', en: 'French' }, level: { fr: 'Courant', en: 'Fluent' } },
+  { name: { fr: 'Fon', en: 'Fon' }, level: { fr: 'Courant', en: 'Fluent' } },
+  { name: { fr: 'Peulh', en: 'Fulani' }, level: { fr: 'Courant', en: 'Fluent' } },
+] as const;
+
+export const interests = [
+  { fr: 'Intelligence artificielle', en: 'Artificial intelligence' },
+  { fr: 'Nouvelles technologies', en: 'New technologies' },
+  { fr: 'Football', en: 'Football' },
+  { fr: 'Mangas et animés', en: 'Manga and anime' },
+] as const;
+
+export const featuredContent: { title: L; href: string; platform: string; image: string }[] = [
+  {
+    title: { fr: 'IA et cybersécurité', en: 'AI and cybersecurity' },
+    href: 'https://lnkd.in/p/dvC2pXKu',
+    platform: 'LinkedIn',
+    image: '/content/linkedin-1.jpg',
+  },
+  {
+    title: { fr: 'GitHub, IA et DevOps', en: 'GitHub, AI and DevOps' },
+    href: 'https://lnkd.in/p/dQczX6SA',
+    platform: 'LinkedIn',
+    image: '/content/linkedin-2.jpg',
+  },
+  {
+    title: { fr: 'JavaScript, IndexedDB et SQLite', en: 'JavaScript, IndexedDB and SQLite' },
+    href: 'https://lnkd.in/p/dp9SWaNG',
+    platform: 'LinkedIn',
+    image: '/content/linkedin-3.jpg',
+  },
+  {
+    title: { fr: 'Sécurité applicative et IA', en: 'Application security and AI' },
+    href: 'https://www.tiktok.com/@mansourtoure03/photo/7699151953846357249?is_from_webapp=1&sender_device=pc&web_id=7699150957510952469',
+    platform: 'TikTok',
+    image: '/content/tiktok-1.jpg',
+  },
+  {
+    title: { fr: 'Du CSS sans JavaScript', en: 'CSS without JavaScript' },
+    href: 'https://www.tiktok.com/@mansourtoure03/photo/7699871434167913749?is_from_webapp=1&sender_device=pc&web_id=7699150957510952469',
+    platform: 'TikTok',
+    image: '/content/tiktok-2.jpg',
+  },
+  {
+    title: { fr: 'Mise à jour de sécurité PHP', en: 'PHP security update' },
+    href: 'https://www.tiktok.com/@mansourtoure03/photo/7703509880056990997?is_from_webapp=1&sender_device=pc&web_id=7699150957510952469',
+    platform: 'TikTok',
+    image: '/content/tiktok-3.jpg',
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* Témoignages                                                        */
@@ -207,7 +368,7 @@ const teamSocials = (handle: string) => [
 export const team: TeamMember[] = [
   {
     name: 'Mansour Touré',
-    role: { fr: 'Lead Developer · Backend & Mobile', en: 'Lead Developer · Backend & Mobile' },
+    role: { fr: 'Développeur Full Stack · PHP/Laravel & React', en: 'Full Stack Developer · PHP/Laravel & React' },
     image: '/profile.png',
     socials: teamSocials('ToureMansour'),
   },
@@ -223,24 +384,6 @@ export const team: TeamMember[] = [
     image: '/images/placeholders/team-3.svg',
     socials: teamSocials('ToureMansour'),
   },
-  {
-    name: 'Junior Akplogan',
-    role: { fr: 'Ingénieur DevOps & Base de données', en: 'DevOps & Database Engineer' },
-    image: '/images/placeholders/team-4.svg',
-    socials: teamSocials('ToureMansour'),
-  },
-  {
-    name: 'Nadège Kougblenou',
-    role: { fr: 'Product Designer', en: 'Product Designer' },
-    image: '/images/placeholders/team-5.svg',
-    socials: teamSocials('ToureMansour'),
-  },
-  {
-    name: 'Rodrigue Hounkpatin',
-    role: { fr: 'Ingénieur QA & Tests automatisés', en: 'QA Engineer & Automation' },
-    image: '/images/placeholders/team-6.svg',
-    socials: teamSocials('ToureMansour'),
-  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -251,7 +394,7 @@ export const gallery: GalleryItem[] = [
   { src: '/images/placeholders/gallery-2.svg', alt: { fr: 'Design system React', en: 'React design system' }, category: 'web', span: 'wide' },
   { src: '/portfolio.png', alt: { fr: 'Page d’accueil du portfolio', en: 'Portfolio home page' }, category: 'web', span: 'normal' },
   { src: '/devcommande.png', alt: { fr: 'Interface DevCommande', en: 'DevCommande interface' }, category: 'mobile', span: 'wide' },
-  { src: '/mediconseil.png', alt: { fr: 'Chatbot MediConseil', en: 'MediConseil chatbot' }, category: 'ia', span: 'tall' },
+  { src: '/leo_market.png', alt: { fr: 'Boutique en ligne Leo Market', en: 'Leo Market online store' }, category: 'web', span: 'tall' },
   { src: '/images/placeholders/gallery-4.svg', alt: { fr: 'Architecture modulaire Laravel', en: 'Modular Laravel architecture' }, category: 'backend', span: 'normal' },
   { src: '/images/placeholders/gallery-5.svg', alt: { fr: 'Application React Native', en: 'React Native application' }, category: 'mobile', span: 'tall' },
   { src: '/images/placeholders/gallery-6.svg', alt: { fr: 'Console d’administration', en: 'Administration console' }, category: 'web', span: 'normal' },

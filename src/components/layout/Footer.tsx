@@ -1,9 +1,8 @@
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { site } from '../../data/site';
 import { useLang } from '../../hooks/useLang';
-import { cn } from '../../lib/utils';
 import { Stagger, StaggerItem } from '../ui/Reveal';
 import { socialIcon, type SocialKey } from '../ui/SocialIcons';
 import { Logo } from './Header';
@@ -16,82 +15,18 @@ const SOCIALS: { key: SocialKey; label: string; href: string; external: boolean 
   { key: 'mail', label: 'Email', href: `mailto:${site.email}`, external: false },
 ];
 
-/** Formulaire newsletter : validation locale, aucun back-end requis. */
-function Newsletter() {
-  const { t, ui } = useLang();
-  const [email, setEmail] = useState('');
-  const [state, setState] = useState<'idle' | 'ok' | 'error'>('idle');
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
-    setState(valid ? 'ok' : 'error');
-    if (valid) setEmail('');
-  };
-
-  return (
-    <form onSubmit={onSubmit} noValidate className="mt-5">
-      <label htmlFor="newsletter-email" className="sr-only">
-        {t(ui.footer.newsletterPlaceholder)}
-      </label>
-
-      <div className="relative flex border-b border-white/25 focus-within:border-accent">
-        <input
-          id="newsletter-email"
-          type="email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (state !== 'idle') setState('idle');
-          }}
-          placeholder={t(ui.footer.newsletterPlaceholder)}
-          aria-invalid={state === 'error'}
-          aria-describedby={state !== 'idle' ? 'newsletter-status' : undefined}
-          className="min-w-0 flex-1 bg-transparent py-3 pr-3 text-sm text-white placeholder:text-white/35 focus:outline-none"
-        />
-        <button
-          type="submit"
-          aria-label={t(ui.footer.newsletterSubmit)}
-          className="group grid size-11 shrink-0 place-items-center text-white transition-colors duration-300 hover:text-accent"
-        >
-          <Send
-            aria-hidden
-            className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            strokeWidth={1.8}
-          />
-        </button>
-      </div>
-
-      <p
-        id="newsletter-status"
-        role="status"
-        aria-live="polite"
-        className={cn(
-          'mt-3 min-h-[1.1rem] text-[0.75rem] transition-colors',
-          state === 'ok' && 'text-accent',
-          state === 'error' && 'text-red-400',
-          state === 'idle' && 'text-white/40',
-        )}
-      >
-        {state === 'ok'
-          ? t(ui.footer.newsletterSuccess)
-          : state === 'error'
-            ? t(ui.footer.newsletterError)
-            : t(ui.footer.newsletterText)}
-      </p>
-    </form>
-  );
-}
-
 export function Footer() {
   const { t, ui } = useLang();
   const year = new Date().getFullYear();
-  const quickLinks = ui.nav.filter((l) => l.href !== '/').slice(0, 6);
+  const quickLinks = ui.nav.filter((l) => l.href !== '/');
 
   return (
-    <footer className="bg-ink text-white">
-      <div className="container-x py-16 sm:py-20">
-        <Stagger gap={0.12} className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+    <footer
+      className="relative z-[1] bg-ink text-white"
+      style={{ paddingTop: 'calc(var(--cta-overlap) + 4rem)' }}
+    >
+      <div className="container-x pb-16 sm:pb-20">
+        <Stagger gap={0.12} className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {/* 1 — Information */}
           <StaggerItem effect="fade">
             <div>
@@ -136,14 +71,6 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link
-                    to="/blog/choisir-une-agence-de-developpement"
-                    className="link-underline text-[0.8125rem] text-white/55 transition-colors duration-300 hover:text-accent"
-                  >
-                    {t({ fr: 'Article', en: 'Single post' })}
-                  </Link>
-                </li>
               </ul>
             </div>
           </StaggerItem>
@@ -154,7 +81,7 @@ export function Footer() {
               <FooterTitle>{t(ui.footer.contactTitle)}</FooterTitle>
               <ul className="mt-6 space-y-4">
                 <ContactRow icon={<MapPin aria-hidden className="size-4" />}>
-                  {t({ fr: site.location.fr, en: site.location.en })}
+                  {t(site.location)}
                 </ContactRow>
                 <ContactRow icon={<Phone aria-hidden className="size-4" />}>
                   <a
@@ -167,7 +94,7 @@ export function Footer() {
                 <ContactRow icon={<Mail aria-hidden className="size-4" />}>
                   <a
                     href={`mailto:${site.email}`}
-                    className="link-underline break-all transition-colors duration-300 hover:text-accent"
+                    className="link-underline break-all text-white/70 transition-colors duration-300 hover:text-accent"
                   >
                     {site.email}
                   </a>
@@ -175,35 +102,16 @@ export function Footer() {
               </ul>
             </div>
           </StaggerItem>
-
-          {/* 4 — Newsletter */}
-          <StaggerItem effect="fade">
-            <div>
-              <FooterTitle>{t(ui.footer.newsletterTitle)}</FooterTitle>
-              <Newsletter />
-            </div>
-          </StaggerItem>
         </Stagger>
       </div>
 
       {/* Barre du bas */}
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-3 py-6 sm:flex-row">
           <p className="text-[0.75rem] text-white/40">
             © {year} {site.name}. {t(ui.footer.rights)}
           </p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {ui.footer.legal.map((item) => (
-              <li key={item.en}>
-                <Link
-                  to="/faq"
-                  className="text-[0.75rem] text-white/40 transition-colors duration-300 hover:text-accent"
-                >
-                  {t(item)}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <p className="text-[0.75rem] text-white/40">{t(ui.footer.madeWith)}</p>
         </div>
       </div>
     </footer>

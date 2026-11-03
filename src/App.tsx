@@ -10,10 +10,10 @@ import Home from './pages/Home';
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const Projects = lazy(() => import('./pages/Projects'));
-const Gallery = lazy(() => import('./pages/Gallery'));
-const Faq = lazy(() => import('./pages/Faq'));
+const Contact = lazy(() => import('./pages/Contact'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Blog = lazy(() => import('./pages/Blog'));
-const SinglePost = lazy(() => import('./pages/SinglePost'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 /** Rendu de secours pendant le chargement d'un chunk de page. */
@@ -64,18 +64,26 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/gallery',
+        path: '/projects/:slug',
         element: (
           <Suspense fallback={<PageFallback />}>
-            <Gallery />
+            <ProjectDetail />
           </Suspense>
         ),
       },
       {
-        path: '/faq',
+        path: '/contact',
         element: (
           <Suspense fallback={<PageFallback />}>
-            <Faq />
+            <Contact />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/services/:slug',
+        element: (
+          <Suspense fallback={<PageFallback />}>
+            <ServiceDetail />
           </Suspense>
         ),
       },
@@ -84,14 +92,6 @@ const router = createBrowserRouter([
         element: (
           <Suspense fallback={<PageFallback />}>
             <Blog />
-          </Suspense>
-        ),
-      },
-      {
-        path: '/blog/:slug',
-        element: (
-          <Suspense fallback={<PageFallback />}>
-            <SinglePost />
           </Suspense>
         ),
       },

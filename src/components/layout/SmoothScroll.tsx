@@ -1,5 +1,5 @@
 import Lenis from 'lenis';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SCROLL_OFFSET } from '../../hooks/useUi';
 
@@ -10,6 +10,7 @@ import { SCROLL_OFFSET } from '../../hooks/useUi';
  */
 export function SmoothScroll() {
   const location = useLocation();
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -21,6 +22,7 @@ export function SmoothScroll() {
       wheelMultiplier: 1,
       touchMultiplier: 1.6,
     });
+    lenisRef.current = lenis;
 
     let frame = 0;
     const raf = (time: number) => {
@@ -36,22 +38,29 @@ export function SmoothScroll() {
     return () => {
       cancelAnimationFrame(frame);
       html.style.scrollBehavior = '';
+      lenisRef.current = null;
       lenis.destroy();
     };
   }, []);
 
-  // Remet la vue en haut à chaque changement de route
+  // Remet la vue en haut à chaque changement de route, via Lenis
   useEffect(() => {
+    let top = 0;
+
     if (location.hash) {
       const target = document.querySelector(location.hash);
       if (target) {
-        const top =
+        top =
           target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
-        window.scrollTo({ top, behavior: 'auto' });
-        return;
       }
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.scrollTo(top, { immediate: true });
+    } else {
+      window.scrollTo({ top, behavior: 'auto' });
+    }
   }, [location.pathname, location.hash]);
 
   return null;

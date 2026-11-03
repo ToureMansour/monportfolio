@@ -51,8 +51,12 @@ export function RevealImage({
           },
         }}
         initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
+        /* Les images prioritaires (hero) sont toujours visibles au montage :
+           on anime directement pour éviter que `whileInView` ne se déclenche
+           pas lors d'un retour sur la page. */
+        animate={priority ? 'show' : undefined}
+        whileInView={priority ? undefined : 'show'}
+        viewport={priority ? undefined : viewportOnce}
       >
         <img
           src={src}
