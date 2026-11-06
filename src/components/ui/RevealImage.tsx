@@ -1,4 +1,5 @@
-import { motion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
+import { useRef } from 'react';
 import { cn } from '../../lib/utils';
 import { EASE, viewportOnce } from '../../lib/animations';
 
@@ -33,8 +34,12 @@ export function RevealImage({
   direction = 'left',
   sizes,
 }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, viewportOnce);
+
   return (
     <motion.div
+      ref={ref}
       className={cn('relative overflow-hidden', wrapperClassName)}
       initial={false}
     >
@@ -51,12 +56,10 @@ export function RevealImage({
           },
         }}
         initial="hidden"
-        /* Les images prioritaires (hero) sont toujours visibles au montage :
-           on anime directement pour éviter que `whileInView` ne se déclenche
-           pas lors d'un retour sur la page. */
-        animate={priority ? 'show' : undefined}
-        whileInView={priority ? undefined : 'show'}
-        viewport={priority ? undefined : viewportOnce}
+        /* On observe l'enveloppe (non découpée) plutôt que l'image elle-même :
+           le masque peut empêcher l'IntersectionObserver de détecter l'entrée
+           sur mobile, laissant la photo invisible. */
+        animate={priority || inView ? 'show' : 'hidden'}
       >
         <img
           src={src}

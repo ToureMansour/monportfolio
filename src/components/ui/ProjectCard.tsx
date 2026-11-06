@@ -1,5 +1,6 @@
-import { motion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../../data/types';
 import { useLang } from '../../hooks/useLang';
@@ -18,18 +19,17 @@ type Props = {
  */
 export function ProjectCard({ project, index = 0, className }: Props) {
   const { t } = useLang();
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, viewportOnce);
   const reversed = index % 2 === 1;
+  const delay = Math.min(index * 0.06, 0.24);
 
   return (
     <motion.article
+      ref={ref}
       initial={{ opacity: 0, y: 34 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{
-        duration: 0.7,
-        ease: EASE,
-        delay: Math.min(index * 0.06, 0.24),
-      }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 34 }}
+      transition={{ duration: 0.7, ease: EASE, delay }}
       className={cn('group border-b border-line first:border-t', className)}
     >
       <Link
@@ -45,13 +45,12 @@ export function ProjectCard({ project, index = 0, className }: Props) {
         >
           <motion.div
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
-            viewport={viewportOnce}
-            transition={{
-              duration: 1,
-              ease: EASE,
-              delay: Math.min(index * 0.06, 0.24),
-            }}
+            animate={
+              inView
+                ? { clipPath: 'inset(0 0 0% 0)' }
+                : { clipPath: 'inset(0 0 100% 0)' }
+            }
+            transition={{ duration: 1, ease: EASE, delay }}
             className="aspect-[16/10] overflow-hidden"
           >
             <img

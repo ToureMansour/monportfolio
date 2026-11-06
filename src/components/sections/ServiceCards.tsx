@@ -35,78 +35,87 @@ const SERVICE_ICONS = {
 
 export const iconFor = (name: keyof typeof SERVICE_ICONS) => SERVICE_ICONS[name];
 
+type Service = (typeof services)[number];
+
 type Props = {
   className?: string;
-  /** Nombre de cartes à afficher ; toutes par défaut. */
   limit?: number;
-  /** Affiche le titre de section « Nos services ». */
   heading?: boolean;
-  /** Affiche le bouton « Voir plus » vers la page Services. */
   viewAll?: boolean;
 };
 
-const cardMotion = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+const rowMotion = {
+  hidden: { opacity: 0, y: 30, clipPath: 'inset(0 0 100% 0)' },
+  show: {
+    opacity: 1,
+    y: 0,
+    clipPath: 'inset(0 0 0% 0)',
+    transition: { duration: 0.8, ease: EASE },
+  },
 };
 
-function ServiceCard({
-  service,
-  index,
-}: {
-  service: (typeof services)[number];
-  index: number;
-}) {
+function ServiceRow({ service, index }: { service: Service; index: number }) {
   const { t } = useLang();
   const Icon = iconFor(service.icon);
+  const number = String(index + 1).padStart(2, '0');
 
   return (
-    <motion.article
-      variants={cardMotion}
-      className="group relative isolate flex flex-col overflow-hidden bg-ink p-8 transition-[transform,background-color] duration-500 hover:-translate-y-1 hover:bg-charcoal sm:p-10"
-    >
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-      />
-
-      <div className="flex items-start justify-between gap-6">
-        <span className="grid size-12 shrink-0 place-items-center border border-white/15 text-accent transition-colors duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
-          <Icon aria-hidden className="size-5" strokeWidth={1.6} />
-        </span>
-        <span className="font-mono text-[0.625rem] tracking-[0.2em] text-white/25">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-      </div>
-
-      <h3 className="mt-7 font-display text-[1.0625rem] font-bold uppercase leading-snug tracking-[0.01em] text-white sm:text-lg">
-        {t(service.title)}
-      </h3>
-
-      <p className="mt-4 flex-1 text-[0.8125rem] leading-[1.85] text-white/50">
-        {t(service.text)}
-      </p>
-
+    <motion.li variants={rowMotion} className="group relative">
       <Link
         to={`/services/${service.slug}`}
-        className="mt-8 inline-flex items-center gap-2 font-display text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors duration-300 group-hover:text-accent"
+        className="relative isolate grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 border-b border-ink/10 py-7 before:absolute before:inset-0 before:-z-10 before:bg-accent/[0.04] before:opacity-0 before:transition-opacity before:duration-500 group-hover:before:opacity-100 sm:grid-cols-[3.25rem_3.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-x-7 sm:py-9"
       >
-        {t({ fr: 'En savoir plus', en: 'Learn more' })}
-        <ArrowUpRight
+        <span className="pt-1 font-mono text-[0.625rem] tracking-[0.2em] text-muted transition-colors duration-300 group-hover:text-accent sm:pt-0">
+          {number}
+        </span>
+
+        <span className="hidden size-12 place-items-center border border-ink/15 text-ink transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-6 group-hover:scale-105 group-hover:border-accent group-hover:bg-accent group-hover:text-white sm:grid">
+          <Icon aria-hidden className="size-5" strokeWidth={1.6} />
+        </span>
+
+        <div className="min-w-0">
+          <h3 className="flex items-center gap-2 font-display text-[1.125rem] font-bold uppercase leading-snug tracking-[0.01em] text-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 sm:text-[1.375rem]">
+            <Icon aria-hidden className="size-4 shrink-0 text-accent sm:hidden" strokeWidth={1.8} />
+            {t(service.title)}
+          </h3>
+          <p className="mt-2 max-w-[62ch] text-[0.8125rem] leading-[1.85] text-graphite/75 transition-colors duration-300 group-hover:text-graphite">
+            {t(service.text)}
+          </p>
+        </div>
+
+        <span className="mt-1 grid size-10 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-white sm:mt-0 sm:size-12">
+          <ArrowUpRight
+            aria-hidden
+            className="size-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            strokeWidth={1.8}
+          />
+        </span>
+
+        <span
           aria-hidden
-          className="size-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
-          strokeWidth={1.8}
+          className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
         />
       </Link>
-    </motion.article>
+    </motion.li>
   );
 }
 
-/**
- * Les cartes de services sur fond noir. Au survol : translation vers le haut,
- * flèche qui glisse à droite, fond qui s'éclaircit. Chaque carte mène à sa
- * page de détail.
- */
+function ServiceList({ list }: { list: readonly Service[] }) {
+  return (
+    <motion.ul
+      className="border-t border-ink/10"
+      variants={stagger(0.08)}
+      initial="hidden"
+      whileInView="show"
+      viewport={viewportOnce}
+    >
+      {list.map((service, index) => (
+        <ServiceRow key={service.slug} service={service} index={index} />
+      ))}
+    </motion.ul>
+  );
+}
+
 export function ServiceCards({ className, limit, heading = false, viewAll = false }: Props) {
   const { t } = useLang();
   const list = typeof limit === 'number' ? services.slice(0, limit) : services;
@@ -133,17 +142,7 @@ export function ServiceCards({ className, limit, heading = false, viewAll = fals
           />
         ) : null}
 
-        <motion.div
-          className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3"
-          variants={stagger(0.1)}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewportOnce}
-        >
-          {list.map((service, i) => (
-            <ServiceCard key={service.slug} service={service} index={i} />
-          ))}
-        </motion.div>
+        <ServiceList list={list} />
 
         {viewAll ? (
           <div className="mt-12 flex justify-center">
@@ -165,7 +164,6 @@ export function ServiceCards({ className, limit, heading = false, viewAll = fals
   );
 }
 
-/** Cartes de services de la page Services, sans fond, sur une section claire. */
 export function ServiceCardsLight({ className }: { className?: string }) {
   const { t } = useLang();
 
@@ -175,17 +173,7 @@ export function ServiceCardsLight({ className }: { className?: string }) {
       aria-label={t({ fr: 'Nos services', en: 'Our services' })}
     >
       <div className="container-x">
-        <motion.div
-          className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3"
-          variants={stagger(0.1)}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewportOnce}
-        >
-          {services.map((service, i) => (
-            <ServiceCard key={service.slug} service={service} index={i} />
-          ))}
-        </motion.div>
+        <ServiceList list={services} />
       </div>
     </section>
   );

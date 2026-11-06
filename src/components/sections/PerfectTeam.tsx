@@ -60,7 +60,7 @@ export function PerfectTeam({
         >
           {/* Image */}
           <motion.div
-            className="group"
+            className="group relative"
             initial={{ opacity: 0, x: imageLeft ? -50 : 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={viewportOnce}
