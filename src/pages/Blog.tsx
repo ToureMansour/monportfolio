@@ -42,7 +42,7 @@ export default function Blog() {
         fr: 'Les vidéos et astuces en version Reels, et les échanges avec la communauté des développeurs.',
         en: 'Videos and tips as Reels, plus conversations with the developer community.',
       }),
-      handle: 'Manda Dev',
+      handle: 'Mansour dev',
       href: site.facebook,
       icon: FacebookIcon,
     },

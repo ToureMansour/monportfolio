@@ -165,7 +165,7 @@ export function CommandPalette() {
       { id: 'wa', group: gSoc, label: 'WhatsApp', hint: site.phone, icon: <ExternalLink className="size-4" />, run: ext(site.whatsapp) },
       { id: 'li', group: gSoc, label: 'LinkedIn', icon: <Link2 className="size-4" />, run: ext(site.linkedin) },
       { id: 'tt', group: gSoc, label: 'TikTok', hint: '@mansourtoure03', icon: <Link2 className="size-4" />, run: ext(site.tiktok) },
-      { id: 'fb', group: gSoc, label: 'Facebook', hint: 'Manda Dev', icon: <Link2 className="size-4" />, run: ext(site.facebook) },
+      { id: 'fb', group: gSoc, label: 'Facebook', hint: 'Mansour dev', icon: <Link2 className="size-4" />, run: ext(site.facebook) },
       { id: 'gh', group: gSoc, label: 'GitHub', hint: 'ToureMansour', icon: <Link2 className="size-4" />, run: ext(site.github) },
     ];
   }, [t, ui.nav, lang, setLang, navigate]);

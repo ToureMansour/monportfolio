@@ -22,7 +22,7 @@ export const site = {
   linkedin:
     'https://www.linkedin.com/in/mansourou-tour%C3%A9-souleymane-093ab3383/',
   tiktok: 'https://www.tiktok.com/@mansourtoure03',
-  facebook: 'https://www.facebook.com/profile.php?id=61593096467813',
+  facebook: 'https://www.facebook.com/profile.php?id=61597312266075',
   github: 'https://github.com/ToureMansour',
   location: {
     fr: 'Abomey-Calavi Gbétagbo, Bénin',
@@ -43,7 +43,7 @@ export const site = {
     { label: 'WhatsApp', href: 'https://wa.me/2290158821692' },
     { label: 'Email', href: 'mailto:mansouroutoures@gmail.com' },
     { label: 'TikTok', href: 'https://www.tiktok.com/@mansourtoure03' },
-    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61593096467813' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597312266075' },
   ],
 } as const;
 
