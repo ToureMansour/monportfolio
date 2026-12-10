@@ -12,6 +12,8 @@ const SOCIALS: { key: SocialKey; label: string; href: string; external: boolean 
   { key: 'github', label: 'GitHub', href: site.socials[0].href, external: true },
   { key: 'linkedin', label: 'LinkedIn', href: site.socials[1].href, external: true },
   { key: 'whatsapp', label: 'WhatsApp', href: site.socials[2].href, external: true },
+  { key: 'tiktok', label: 'TikTok', href: site.tiktok, external: true },
+  { key: 'facebook', label: 'Facebook', href: site.facebook, external: true },
   { key: 'mail', label: 'Email', href: `mailto:${site.email}`, external: false },
 ];
 

@@ -48,6 +48,7 @@ export default function About() {
         socials={[
           { key: 'tiktok', label: 'TikTok', href: site.tiktok },
           { key: 'linkedin', label: 'LinkedIn', href: site.linkedin },
+          { key: 'facebook', label: 'Facebook', href: site.facebook },
           { key: 'mail', label: 'Email', href: `mailto:${site.email}`, external: false },
           { key: 'github', label: 'GitHub', href: site.github },
         ]}

@@ -3,6 +3,7 @@ import { ArrowUpRight, Linkedin, Music2 } from 'lucide-react';
 import { LogoStrip } from '../components/layout/LogoStrip';
 import { PageBanner } from '../components/layout/PageBanner';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { FacebookIcon } from '../components/ui/SocialIcons';
 import { featuredContent } from '../data/content';
 import { site } from '../data/site';
 import { useLang } from '../hooks/useLang';
@@ -34,6 +35,17 @@ export default function Blog() {
       href: site.tiktok,
       icon: Music2,
     },
+    {
+      name: 'Facebook',
+      tag: t({ fr: 'Communauté', en: 'Community' }),
+      text: t({
+        fr: 'Les vidéos et astuces en version Reels, et les échanges avec la communauté des développeurs.',
+        en: 'Videos and tips as Reels, plus conversations with the developer community.',
+      }),
+      handle: 'Manda Dev',
+      href: site.facebook,
+      icon: FacebookIcon,
+    },
   ];
 
   return (
@@ -59,7 +71,7 @@ export default function Blog() {
             className="mb-14"
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {channels.map((channel, i) => {
               const Icon = channel.icon;
               const content = (

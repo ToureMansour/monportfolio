@@ -133,8 +133,8 @@ export const ui: Record<Lang, UI> = {
       blog: {
         title: { fr: 'Contenus', en: 'Content' },
         text: {
-          fr: 'Retrouvez mes contenus sur LinkedIn et TikTok : projets, astuces de développement et retours d’expérience.',
-          en: 'Find my content on LinkedIn and TikTok: projects, development tips and field feedback.',
+          fr: 'Retrouvez mes contenus sur LinkedIn, TikTok et Facebook : projets, astuces de développement et retours d’expérience.',
+          en: 'Find my content on LinkedIn, TikTok and Facebook: projects, development tips and field feedback.',
         },
         image: '/portfolio.png',
       },
@@ -288,8 +288,8 @@ export const ui: Record<Lang, UI> = {
       blog: {
         title: { fr: 'Contenus', en: 'Content' },
         text: {
-          fr: 'Retrouvez mes contenus sur LinkedIn et TikTok : projets, astuces de développement et retours d’expérience.',
-          en: 'Find my content on LinkedIn and TikTok: projects, development tips and field feedback.',
+          fr: 'Retrouvez mes contenus sur LinkedIn, TikTok et Facebook : projets, astuces de développement et retours d’expérience.',
+          en: 'Find my content on LinkedIn, TikTok and Facebook: projects, development tips and field feedback.',
         },
         image: '/portfolio.png',
       },

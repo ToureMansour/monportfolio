@@ -1,7 +1,8 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
-import { siTiktok } from 'simple-icons';
+import { siFacebook, siTiktok } from 'simple-icons';
 
-type Props = { className?: string; size?: number };
+/** `strokeWidth` est accepté pour rester interchangeable avec les icônes lucide. */
+type Props = { className?: string; size?: number; strokeWidth?: number };
 
 /** WhatsApp n'existe pas dans lucide : icône inline. */
 export function WhatsAppIcon({ className, size = 24 }: Props) {
@@ -34,10 +35,26 @@ export function TikTokIcon({ className, size = 24 }: Props) {
   );
 }
 
+export function FacebookIcon({ className, size = 24 }: Props) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      style={{ width: size, height: size }}
+      className={className}
+      aria-hidden
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d={siFacebook.path} />
+    </svg>
+  );
+}
+
 const registry = {
   github: Github,
   linkedin: Linkedin,
   tiktok: TikTokIcon,
+  facebook: FacebookIcon,
   whatsapp: WhatsAppIcon,
   mail: Mail,
 } as const;
