@@ -1,8 +1,9 @@
-import { motion } from 'motion/react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import type { ReactNode } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router-dom';
 import { useLang } from '../../hooks/useLang';
 import { EASE } from '../../lib/animations';
+import { CommandPalette } from './CommandPalette';
 import { CtaBanner } from './CtaBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -26,10 +27,22 @@ export function Layout() {
      signale donc via son `handle`. */
   const isNotFound = matches[matches.length - 1]?.handle === NOT_FOUND_HANDLE;
 
+  /* Barre de progression de lecture en haut de l'écran. */
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 30, mass: 0.3 });
+
   return (
     <div className="min-h-screen bg-white">
       {/* Doit vivre dans le router : il s'appuie sur useLocation. */}
       <SmoothScroll />
+
+      <motion.div
+        aria-hidden
+        className="fixed inset-x-0 top-0 z-[160] h-[3px] origin-left bg-accent"
+        style={{ scaleX: progress }}
+      />
+
+      <CommandPalette />
 
       <Header tone={isNotFound || pathname === '/' ? 'overlay' : 'solid'} />
 

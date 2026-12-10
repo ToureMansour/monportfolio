@@ -15,6 +15,28 @@ import type {
 /* ------------------------------------------------------------------ */
 export const projects: Project[] = [
   {
+    slug: 'badiru',
+    title: { fr: 'Badiru', en: 'Badiru' },
+    category: { fr: 'React · IA · PWA', en: 'React · AI · PWA' },
+    summary: {
+      fr: 'Coach de drague propulsé par l’IA. On colle sa discussion ou une capture d’écran : Badiru analyse les signaux d’intérêt, propose la meilleure réponse et dit quand proposer un rendez-vous.',
+      en: 'AI-powered dating coach. Paste a chat or a screenshot: Badiru reads the interest signals, suggests the best reply and tells you when to ask for a date.',
+    },
+    bullets: [
+      { fr: 'Analyse de captures et de discussions par IA', en: 'AI analysis of screenshots and chats' },
+      { fr: 'Réponse suggérée et plan pour décrocher le date', en: 'Suggested reply and a plan to land the date' },
+      { fr: 'Fiche mémoire par personne, mise à jour après chaque analyse', en: 'Per-person memory card updated after each analysis' },
+      { fr: 'PWA installable : partage de capture depuis la galerie, thème clair/sombre', en: 'Installable PWA: share screenshots from the gallery, light/dark theme' },
+    ],
+    stack: ['React', 'Vite', 'PWA', 'IA', 'API REST'],
+    image: '/badiru.png',
+    link: 'https://badiru.hkfstaff.com/',
+    year: '2026',
+    client: { fr: 'Projet personnel', en: 'Personal project' },
+    tags: ['ia', 'web', 'mobile'],
+    gallery: true,
+  },
+  {
     slug: 'alldown',
     title: { fr: 'AllDown', en: 'AllDown' },
     category: { fr: 'Next.js · Téléchargement média', en: 'Next.js · Media downloader' },
@@ -33,6 +55,7 @@ export const projects: Project[] = [
     link: 'https://alldown-two.vercel.app/',
     year: '2026',
     client: { fr: 'Projet personnel', en: 'Personal project' },
+    tags: ['web'],
     gallery: true,
   },
   {
@@ -54,6 +77,7 @@ export const projects: Project[] = [
     link: 'http://dossy-sigma.vercel.app/',
     year: '2026',
     client: { fr: 'Projet personnel', en: 'Personal project' },
+    tags: ['web'],
     gallery: true,
   },
   {
@@ -75,26 +99,7 @@ export const projects: Project[] = [
     link: 'https://mansourtoure.vercel.app/',
     year: '2025',
     client: { fr: 'Projet personnel', en: 'Personal project' },
-    gallery: true,
-  },
-  {
-    slug: 'llb-gestion',
-    title: { fr: 'LLB Gestion', en: 'LLB Gestion' },
-    category: { fr: 'Laravel · MySQL', en: 'Laravel · MySQL' },
-    summary: {
-      fr: 'Plateforme complète de gestion locative pour administrer vos biens immobiliers, vos parcelles et suivre l’activité de votre flotte de motos taxis en temps réel.',
-      en: 'Complete rental management platform to administer real estate, plots and track a motorcycle taxi fleet in real time.',
-    },
-    bullets: [
-      { fr: 'Gestion locative, parcelles et CBN', en: 'Rentals, plots and CBN management' },
-      { fr: 'Suivi temps réel de la flotte', en: 'Real-time fleet tracking' },
-      { fr: 'Rôles et permissions par agent', en: 'Per-agent roles and permissions' },
-      { fr: 'Blade + Tailwind pour l’admin', en: 'Blade + Tailwind for the admin' },
-    ],
-    stack: ['Laravel', 'PHP', 'MySQL', 'Blade', 'Tailwind CSS'],
-    image: '/llb-gestion.png',
-    year: '2025',
-    client: { fr: 'LLB', en: 'LLB' },
+    tags: ['web'],
     gallery: true,
   },
   {
@@ -116,6 +121,7 @@ export const projects: Project[] = [
     link: 'https://devsuite-tan.vercel.app/',
     year: '2025',
     client: { fr: 'Projet personnel', en: 'Personal project' },
+    tags: ['ia', 'web'],
     gallery: true,
   },
   {
@@ -137,6 +143,7 @@ export const projects: Project[] = [
     link: 'https://leo-market.vercel.app/',
     year: '2025',
     client: { fr: 'Projet personnel', en: 'Personal project' },
+    tags: ['web'],
     gallery: true,
   },
 ];
@@ -327,16 +334,6 @@ export const featuredContent: { title: L; href: string; platform: string; image:
 export const testimonials: Testimonial[] = [
   {
     quote: {
-      fr: 'Mansour a repris notre plateforme de gestion locative en deux mois. Le code est lisible, la base de données est saine et l’équipe a pu reprendre le projet sans lui.',
-      en: 'Mansour took over our rental management platform in two months. The code is readable, the database is clean and the team was able to continue on its own.',
-    },
-    name: 'Hervé Aholou',
-    role: { fr: 'Directeur, LLB Gestion', en: 'Director, LLB Gestion' },
-    rating: 5,
-    avatar: '/images/placeholders/team-2.svg',
-  },
-  {
-    quote: {
       fr: 'L’application mobile a été livrée avec un niveau de finitionrare. Le parcours de connexion est simple, les animations sont légères et rien ne saccade sur nos téléphones d’entrée de gamme.',
       en: 'The mobile app shipped with rare polish. The onboarding is simple, the animations are light and nothing stutters on our entry-level phones.',
     },
@@ -391,7 +388,7 @@ export const team: TeamMember[] = [
 /* Galerie — mélange captures réelles + visuels de remplacement         */
 /* ------------------------------------------------------------------ */
 export const gallery: GalleryItem[] = [
-  { src: '/llb-gestion.png', alt: { fr: 'Tableau de bord LLB Gestion', en: 'LLB Gestion dashboard' }, category: 'web', span: 'tall' },
+  { src: '/badiru.png', alt: { fr: 'Badiru, coach de drague IA', en: 'Badiru, AI dating coach' }, category: 'ia', span: 'tall' },
   { src: '/images/placeholders/gallery-2.svg', alt: { fr: 'Design system React', en: 'React design system' }, category: 'web', span: 'wide' },
   { src: '/portfolio.png', alt: { fr: 'Page d’accueil du portfolio', en: 'Portfolio home page' }, category: 'web', span: 'normal' },
   { src: '/devcommande.png', alt: { fr: 'Interface DevCommande', en: 'DevCommande interface' }, category: 'mobile', span: 'wide' },

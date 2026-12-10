@@ -31,7 +31,7 @@ export const site = {
   logo: '/logo.png',
   profile: '/profile.png',
   profileHome: '/profile 3.jpeg',
-  profileAbout: '/profile 4.jpeg',
+  profileAbout: '/profile 2.png',
   availability: {
     fr: 'Disponible pour de nouveaux projets',
     en: 'Available for new projects',

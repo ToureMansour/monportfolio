@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { site } from '../../data/site';
@@ -7,6 +7,7 @@ import { useLang } from '../../hooks/useLang';
 import { useScrolled } from '../../hooks/useUi';
 import { EASE } from '../../lib/animations';
 import { cn } from '../../lib/utils';
+import { openCommandPalette } from './CommandPalette';
 
 export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
@@ -136,6 +137,20 @@ export function Header({ tone = 'overlay' }: Props) {
           </nav>
 
           <div className="flex items-center gap-3">
+            {/* Recherche rapide (Ctrl + K) */}
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label={t({ fr: 'Rechercher (Ctrl + K)', en: 'Search (Ctrl + K)' })}
+              className={cn(
+                'group/k flex h-11 items-center gap-2.5 border px-3 transition-colors duration-300 hover:border-accent hover:text-accent',
+                sticky || isHome ? 'border-white/20 text-white/75' : 'border-ink/20 text-ink/70',
+              )}
+            >
+              <Search aria-hidden className="size-4" strokeWidth={1.8} />
+              <kbd className="hidden font-mono text-[0.5625rem] uppercase tracking-[0.18em] lg:inline">Ctrl K</kbd>
+            </button>
+
             {/* Bascule de langue */}
             <div
               className="hidden items-center overflow-hidden border sm:flex"

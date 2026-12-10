@@ -6,6 +6,8 @@ export const t = (value: L, lang: 'fr' | 'en'): string => value[lang];
 
 export type Lang = 'fr' | 'en';
 
+export type ProjectTag = 'web' | 'ia' | 'mobile' | 'backend';
+
 export type Project = {
   slug: string;
   title: L;
@@ -19,6 +21,8 @@ export type Project = {
   github?: string;
   year: string;
   client: L;
+  /** Familles utilisées par le filtre de la page Projets. */
+  tags: ProjectTag[];
   /** Image utilisée dans la galerie Portfolio. */
   gallery: boolean;
 };
