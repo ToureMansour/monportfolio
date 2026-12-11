@@ -15,6 +15,50 @@ import type {
 /* ------------------------------------------------------------------ */
 export const projects: Project[] = [
   {
+    slug: 'gesteo',
+    title: { fr: 'Gestéo', en: 'Gestéo' },
+    category: { fr: 'Laravel · Gestion pour PME', en: 'Laravel · SME management' },
+    summary: {
+      fr: 'Application de gestion pour commerçants et PME : ventes, dépenses, devis, factures, clients et stock réunis au même endroit. En F CFA, sur téléphone et ordinateur.',
+      en: 'Management app for shopkeepers and SMEs: sales, expenses, quotes, invoices, clients and stock in one place. In CFA francs, on phone and desktop.',
+    },
+    bullets: [
+      { fr: 'Tableau de bord : revenus, dépenses et bénéfice', en: 'Dashboard: revenue, expenses and profit' },
+      { fr: 'Devis transformé en facture PDF en un clic', en: 'Quotes turned into PDF invoices in one click' },
+      { fr: 'Relance des impayés par WhatsApp', en: 'Unpaid invoice reminders over WhatsApp' },
+      { fr: 'Stock mis à jour à chaque facture, accès limités pour les vendeurs', en: 'Stock updated with each invoice, restricted access for sales staff' },
+    ],
+    stack: ['Laravel', 'PHP', 'Tailwind CSS', 'Vite', 'PWA'],
+    image: '/gesteo.png',
+    link: 'https://gesteo.hkfstaff.com/',
+    year: '2026',
+    client: { fr: 'HKF STAFF', en: 'HKF STAFF' },
+    tags: ['web', 'mobile'],
+    gallery: true,
+  },
+  {
+    slug: 'damier',
+    title: { fr: 'Damier', en: 'Damier' },
+    category: { fr: 'Laravel · QR codes', en: 'Laravel · QR codes' },
+    summary: {
+      fr: 'Générateur de QR codes gratuit et sans inscription : lien, Wi-Fi, WhatsApp, réseaux sociaux, vidéo, carte de visite. Personnalisable avec son logo et ses couleurs.',
+      en: 'Free QR code generator with no signup: link, Wi-Fi, WhatsApp, social networks, video, business card. Customisable with your own logo and colours.',
+    },
+    bullets: [
+      { fr: 'Seize types de contenu, du lien à l’avis client', en: 'Sixteen content types, from links to customer reviews' },
+      { fr: 'Logo et couleurs personnalisables', en: 'Custom logo and colours' },
+      { fr: 'Export en PNG, JPG, SVG et PDF', en: 'PNG, JPG, SVG and PDF export' },
+      { fr: 'Avec un compte : lien modifiable après impression et suivi des scans', en: 'With an account: editable link after printing and scan tracking' },
+    ],
+    stack: ['Laravel', 'PHP', 'Tailwind CSS', 'Vite', 'PWA'],
+    image: '/damier.png',
+    link: 'https://damier.hkfstaff.com/',
+    year: '2026',
+    client: { fr: 'HKF STAFF', en: 'HKF STAFF' },
+    tags: ['web', 'mobile'],
+    gallery: true,
+  },
+  {
     slug: 'badiru',
     title: { fr: 'Badiru', en: 'Badiru' },
     category: { fr: 'React · IA · PWA', en: 'React · AI · PWA' },
@@ -388,6 +432,8 @@ export const team: TeamMember[] = [
 /* Galerie — mélange captures réelles + visuels de remplacement         */
 /* ------------------------------------------------------------------ */
 export const gallery: GalleryItem[] = [
+  { src: '/gesteo.png', alt: { fr: 'Gestéo, gestion pour commerçants', en: 'Gestéo, management for shopkeepers' }, category: 'web', span: 'normal' },
+  { src: '/damier.png', alt: { fr: 'Damier, générateur de QR codes', en: 'Damier, QR code generator' }, category: 'web', span: 'normal' },
   { src: '/badiru.png', alt: { fr: 'Badiru, coach de drague IA', en: 'Badiru, AI dating coach' }, category: 'ia', span: 'tall' },
   { src: '/images/placeholders/gallery-2.svg', alt: { fr: 'Design system React', en: 'React design system' }, category: 'web', span: 'wide' },
   { src: '/portfolio.png', alt: { fr: 'Page d’accueil du portfolio', en: 'Portfolio home page' }, category: 'web', span: 'normal' },
